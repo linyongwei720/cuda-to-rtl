@@ -10,28 +10,43 @@
 
 它有四个基本部分：存指令的 ROM、控制执行的核心、保存临时值的寄存器、保存数组的数据 RAM。这里指令存储与数据存储分开。
 
-```text
-                       testbench / 仿真运行器
-                 加载指令、上传数据、启动、读回检查
-                      |             |           |
-                      v             |           v
-          +----------------------+  |  +----------------------+
-          | sync_instruction_rom |  |  |     banked_bram      |
-          | 64 个 32 位指令字    |  |  | 32 bank 的同步 RAM  |
-          +----------------------+  |  +----------------------+
-               ^          |         |       ^           |
-       fetch_pc/fetch_en    |instruction     |写          |读
-               |          v         v       |           v
-          +---------------------------------------------------+
-          |                   tiny_gpu                        |
-          | PC / 取指控制 / 单条预取缓冲 / 指令寄存器 IR       |
-          | 共享译码、执行状态机、32 位 active_mask            |
-          | 启动参数与 block/grid 上下文                      |
-          |                                                   |
-          | lane 0      lane 1        ...       lane 31        |
-          | V0..V7      V0..V7                  V0..V7         |
-          | 32位计算    32位计算                32位计算      |
-          +---------------------------------------------------+
+```mermaid
+flowchart TB
+    TB["testbench / 仿真运行器<br/>加载指令、上传数据、启动、读回检查"]
+    ROM["sync_instruction_rom<br/>64 个 32 位指令字"]
+    RAM["banked_bram<br/>32 bank 同步数据 RAM"]
+
+    subgraph GPU["tiny_gpu：单 warp 核心"]
+        FRONT["取指前端<br/>PC、单条预取缓冲、指令寄存器 IR"]
+        CONTEXT["启动与上下文<br/>参数槽、block/grid 信息"]
+        CONTROL["共享译码与执行状态机<br/>32 位 active_mask"]
+
+        subgraph LANES["32 条 lane：共享指令，各自保存数据"]
+            L0["lane 0<br/>V0～V7 / 32 位计算"]
+            L1["lane 1<br/>V0～V7 / 32 位计算"]
+            LN["…… lane 31<br/>V0～V7 / 32 位计算"]
+        end
+
+        MEMORY["访存接口<br/>连续地址生成、lane 使能、LOAD 写回"]
+        FRONT --> CONTROL
+        CONTEXT --> CONTROL
+        CONTROL --> L0
+        CONTROL --> L1
+        CONTROL --> LN
+        L0 <--> MEMORY
+        L1 <--> MEMORY
+        LN <--> MEMORY
+    end
+
+    TB -->|加载指令镜像| ROM
+    TB -->|start / launch_args / block / grid| CONTEXT
+    CONTROL -->|busy / done / fault| TB
+    FRONT -->|fetch_pc / fetch_en| ROM
+    ROM -->|instruction| FRONT
+    MEMORY -->|mem_read / mem_write / mem_lane_en / 地址与写数据| RAM
+    RAM -->|mem_rdata| MEMORY
+    TB -->|host 端口上传| RAM
+    RAM -->|host 端口读回| TB
 ```
 
 连接关系在 [tb_compiled_kernel.sv](../engine/tb/tb_compiled_kernel.sv) 中可以直接看到。testbench 是仿真测试环境，负责制造时钟和外部动作，不属于 GPU 内核计算通路。
@@ -166,12 +181,17 @@ active_mask = 0x0000001f
 
 本例主要经过以下状态：
 
-```text
-IDLE --收到 start--> WAIT_IR --拿到指令--> EXEC
-                                         |
-                 普通运算/STORE ----------+--> 下一条 EXEC 或 WAIT_IR
-                 LOAD/LOADG --------------+--> LOAD_WB --> 下一条
-                 HALT/fault --------------+--> IDLE，done=1
+```mermaid
+stateDiagram-v2
+    [*] --> IDLE
+    IDLE --> WAIT_IR: 收到 start
+    WAIT_IR --> EXEC: 取得当前指令
+    EXEC --> EXEC: 普通运算或 STORE，下一条指令已就绪
+    EXEC --> WAIT_IR: 普通运算或 STORE，等待下一条指令
+    EXEC --> LOAD_WB: LOAD 或 LOADG 发起同步读取
+    LOAD_WB --> EXEC: 写回数据，下一条指令已就绪
+    LOAD_WB --> WAIT_IR: 写回数据，等待下一条指令
+    EXEC --> IDLE: HALT 或 fault，done 置位
 ```
 
 IDLE 等待启动；WAIT_IR 等待当前所需指令；EXEC 译码和执行；LOAD_WB 将同步 RAM 返回数据写回保存的目标寄存器，并使用发起 LOAD 时保存的 load_mask。
