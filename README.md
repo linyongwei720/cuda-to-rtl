@@ -118,6 +118,7 @@ vector_add<<<(n + 31) / 32, 32>>>(da, db, dc, n);
 | 5 | [runtime 与结果返回](docs/05-runtime.md) | 参数和数组怎样进入 RTL？ |
 | 6 | [从源码完整编译](docs/06-build.md) | 如何准备专用 LLVM 并生成新产物？ |
 | 7 | [动手练习](docs/07-exercises.md) | 怎样预测、观察并验证变化？ |
+| 8 | [LLVM 后端如何接入](docs/08-llvm-backend.md) | LLVM 怎样认识 Warp32、选择指令和分配寄存器？ |
 
 遇到术语时查 [术语表](docs/glossary.md)。本仓库已执行的验证范围和限制见 [验证记录](docs/validation.md)。
 
@@ -130,6 +131,7 @@ cuda-to-rtl/
 ├── examples/vector_add/
 │   ├── vector_add.cu               # 内核 + 可执行的 CPU 主机程序
 │   ├── annotated.s                 # 31 条真实指令的中文注释版
+│   ├── backend/                    # 三个真实 LLVM MIR 阶段的摘录与来源
 │   └── snapshots/
 │       ├── vector_add.ll           # 实际生成的 LLVM IR
 │       ├── vector_add.s            # 实际生成的汇编
@@ -140,6 +142,7 @@ cuda-to-rtl/
 ├── scripts/
 │   ├── lesson.py                   # check / rtl / cuda 三个入口
 │   ├── setup-toolchain.ps1         # 从固定版本构建专用 LLVM/Clang
+│   ├── inspect-backend.py          # 导出指令选择/分配/伪指令展开的 MIR
 │   └── verify.py                   # 边界长度与故意错误的端到端检查
 ├── engine/                         # 从 Warp32 原项目提取的执行基础
 │   ├── compiler/                   # LLVM 后端、intrinsic、固定版本补丁
@@ -177,6 +180,14 @@ HOST PASS N=37 normal/overflow through RTL
 到 `build/cuda/n37/` 查看 `device.ast.json`、`kernel.ll`、`backend/program.s`、`backend/program.hex`、`module.json` 和每次启动的日志、RAM 与波形。固定快照中 31 条指令按两个 block 执行，每组输入合计 70 个内核周期；周期不包含 CPU 编译、主机传输或模拟器耗时。
 
 只修改 `.cu` 不会改变 `rtl` 路线使用的保存镜像；验证 CUDA 修改要使用 `cuda` 路线。保留 `snapshots/` 作为对照，在 `build/` 中查看新产物。
+
+想进一步看 LLVM 后端内部的变化，可阅读 [第 8 章](docs/08-llvm-backend.md)，并在工具链就绪后执行：
+
+```powershell
+python scripts/inspect-backend.py
+```
+
+它导出三份 MIR：指令选择后仍有虚拟寄存器和 GLOBAL_LOAD；寄存器分配后变成 V1～V7；伪指令展开后出现 MOVI、SETMASK、LOADG、MASKALL 的指令束。这个命令检查编译器中间阶段，不执行 RTL。
 
 ## 如何判断自己真的理解了
 

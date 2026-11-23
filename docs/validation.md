@@ -38,3 +38,11 @@ python scripts/verify.py
 - Windows Python 3.13、Icarus、WSL Ubuntu 24.04 是本次实测环境。Linux 的轻量入口按 PATH 查找模拟器；本次没有单独验证 Linux 原生环境。
 - 没有板级 FPGA、PCIe/外存实测、资源/Fmax 或完整 CUDA SDK 兼容性声明。
 - 本例的 70 周期只统计内核执行，不包含编译、主机数据准备、仿真器启动和 RAM 上传/读回时间。
+
+## LLVM 后端教学补充
+
+执行 scripts/inspect-backend.py，重用固定 SDK，对同一份 vector_add.ll 分别导出 finalize-isel、virtregrewriter、postrapseudos 三个停止点。三个阶段均真实运行，并检查了虚拟/物理寄存器、两条 GLOBAL_LOAD 及展开后的三个访存指令束。
+
+发布的 MIR 函数体摘录与本次生成物逐字节一致，哈希和配置记录在 [backend/provenance.json](../examples/vector_add/backend/provenance.json)。完整 MIR 和原始命令留在 build/backend-walkthrough/。另以不存在的 SDK 验证失败路径：命令报错且 report.json 保持 FAIL。
+
+这次补充没有修改 engine 中的编译器或 RTL；运行的是编译器中间阶段检查，不将其计为新的硬件仿真次数。lesson.py check 已增加三份 MIR 摘录的哈希与输入 IR 绑定检查。

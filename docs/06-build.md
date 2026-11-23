@@ -90,4 +90,4 @@ build/cuda/n37/
 
 仓库的验证记录会区分“重用已有固定 SDK 的新编译”和“从零构建 LLVM”。没有执行过的构建步骤不会当作已验证结果，见 [验证记录](validation.md)。
 
-下一步：[练习](07-exercises.md)。
+下一步：[练习](07-exercises.md)。构建脚本为什么要修改 Triple、同步后端和生成 TableGen 表，见 [LLVM 后端接入详解](08-llvm-backend.md)。

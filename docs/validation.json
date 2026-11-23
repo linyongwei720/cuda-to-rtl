@@ -95,5 +95,32 @@
     "cuda_n37": "PASS",
     "host_stdout": "RTL PASS blocks=2 cycles=70 lane_reads=74 lane_writes=37\nRTL PASS blocks=2 cycles=70 lane_reads=74 lane_writes=37\nHOST PASS N=37 normal/overflow through RTL\n",
     "toolchain": "explicitly reused pinned LLVM/Clang 20.1.8 SDK"
+  },
+  "backend_inspection": {
+    "status": "PASS",
+    "llvm_version": "20.1.8",
+    "input_sha256": "3402c3678ed9bd2eb394b9ed56043d1d6d79bc3a3e3c4f132a5e6ea41aea0987",
+    "stages": [
+      {
+        "pass": "finalize-isel",
+        "status": "PASS",
+        "body": "01-finalize-isel.body.txt",
+        "body_sha256": "0c33222df2281fa5d8f1d5efedf666f7f22e700fbd0534a9fb4a0d45fa9c6c1c"
+      },
+      {
+        "pass": "virtregrewriter",
+        "status": "PASS",
+        "body": "02-virtregrewriter.body.txt",
+        "body_sha256": "d9c018ad89a54a06a6bfc8323fba3d21ecdb30d2d7565bca8dec4f424030ce8d"
+      },
+      {
+        "pass": "postrapseudos",
+        "status": "PASS",
+        "body": "03-postrapseudos.body.txt",
+        "body_sha256": "418bec12c031c77a8b0167cafcc104cb829c5b98ca1370c8d0f9c7ad4795017e"
+      }
+    ],
+    "missing_sdk_rejected": "PASS",
+    "scope": "MIR inspection only; unchanged engine/RTL; no additional RTL execution counted"
   }
 }

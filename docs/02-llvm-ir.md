@@ -66,4 +66,4 @@ define void @vector_add(ptr addrspace(1) %arg0,
 
 `LOADG` / `STOREG` 定义为从一个统一字节地址开始访问连续 32 位元素。lane L 自动访问 `base_pointer+4*L`。因此 IR 的指针只需包含 `A+4*base`，lane 偏移由指令语义补上。
 
-下一步：[逐行对照](03-line-by-line.md)。
+下一步：[逐行对照](03-line-by-line.md)。想追踪这些 IR 操作进入 LLVM 后端后的变化，见 [第 8 章](08-llvm-backend.md)。

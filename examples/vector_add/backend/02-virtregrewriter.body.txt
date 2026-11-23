@@ -1,0 +1,29 @@
+body:             |
+  bb.0 (%ir-block.0):
+    liveins: $v0
+  
+    $v1 = SREG 8
+    $v1 = ADD killed $v1, $v1
+    $v1 = ADD killed $v1, $v1
+    $v1 = ADD killed $v1, $v1
+    $v1 = ADD killed $v1, $v1
+    $v1 = ADD killed $v1, $v1
+    $v2 = LANEID
+    $v2 = ADD $v1, killed $v2
+    $v3 = SREG 3
+    $v2 = CMP killed $v2, killed $v3, 6
+    $v1 = ADD killed $v1, $v1
+    $v1 = ADD killed $v1, $v1
+    $v3 = SREG 1
+    $v3 = ADD killed $v3, $v1
+    early-clobber $v4 = GLOBAL_LOAD killed $v3, $v2 :: (load (s1024), align 4)
+    $v3 = SREG 0
+    $v3 = ADD killed $v3, $v1
+    early-clobber $v5 = GLOBAL_LOAD killed $v3, $v2 :: (load (s1024), align 4)
+    $v3 = ADD killed $v5, killed $v4
+    $v4 = SREG 2
+    $v1 = ADD killed $v4, killed $v1
+    GLOBAL_STORE killed $v3, killed $v1, killed $v2 :: (store (s1024), align 4)
+    HALT
+
+...

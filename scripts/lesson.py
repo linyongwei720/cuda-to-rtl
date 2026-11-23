@@ -46,6 +46,13 @@ def check(_args):
     annotated = assemble((EXAMPLE / 'annotated.s').read_text(encoding='utf-8'), 64, 1024, True)
     if annotated != words:
         raise ValueError('Annotated assembly differs from the real snapshot')
+    backend = EXAMPLE / 'backend'
+    backend_info = json.loads((backend / 'provenance.json').read_text(encoding='utf-8'))
+    if backend_info['input_sha256'] != provenance['sha256']['snapshots/vector_add.ll']:
+        raise ValueError('MIR walkthrough used a different input IR')
+    for item in backend_info['stages']:
+        if hashlib.sha256((backend / item['body']).read_bytes()).hexdigest() != item['body_sha256']:
+            raise ValueError(f'MIR excerpt changed: {item["body"]}')
     inventory = json.loads((ENGINE / 'IMPORTS.json').read_text())
     for item in inventory['files']:
         path = ROOT / item['path']
@@ -65,7 +72,7 @@ def check(_args):
                 if not (path.parent / link).exists():
                     raise ValueError(f'Broken link in {path.relative_to(ROOT)}: {link}')
     print(f'PASS check: 5 source/artifact hashes, {len(words)} instructions, '
-          f'64 ROM words, {len(inventory["files"])} engine files, local lesson links')
+          f'64 ROM words, 3 MIR excerpts, {len(inventory["files"])} engine files, local lesson links')
 
 
 def fixture(folder, n, case, assembly):
