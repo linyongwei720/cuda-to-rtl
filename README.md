@@ -4,7 +4,7 @@
 
 仓库：[Gitee · linyongwei/cuda-to-rtl](https://gitee.com/linyongwei/cuda-to-rtl)
 
-知乎系列正在整理为《从 CUDA 到 RTL：用一个 Vector Add 看懂 GPU》。[系列规划与文章草稿](articles/zhihu/README.md) 已包含导读和第一篇硬件架构正文，适合按文章形式连续阅读。
+知乎系列《从 CUDA 到 RTL：用一个 Vector Add 看懂 GPU》已完成第 0～11 篇共 12 篇完整正文草稿。[打开系列目录](articles/zhihu/README.md)，从硬件、指令集一路读到 CUDA、LLVM、runtime 和实验验证。
 
 本项目面向刚接触 GPU、编译器或数字电路的读者。你可以先运行一个例子，再逐步理解每个文件；不要求先读完 LLVM 源码。最终目标是能回答：**一行 CUDA 代码怎样变成一组硬件指令，输入又怎样进入电路并得到结果？**
 

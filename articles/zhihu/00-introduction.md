@@ -116,3 +116,7 @@ Windows 默认在 C:\iverilog\bin 查找模拟器，其他位置可以通过参�
 下一篇：《从 CUDA 到 RTL（1）：先看硬件，一颗 32 lane 的 GPU 到底由什么组成？》
 
 源码与验证依据：[项目首页](https://gitee.com/linyongwei/cuda-to-rtl)、[验证记录](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/docs/validation.md)。
+
+---
+
+系列导航（仓库正文）：[系列目录](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/articles/zhihu/README.md) · [下一篇：第 1 篇](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/articles/zhihu/01-hardware.md)

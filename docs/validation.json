@@ -125,7 +125,7 @@
   },
   "mermaid_diagrams": {
     "status": "PASS",
-    "diagram_count": 19,
+    "diagram_count": 29,
     "converted_text_diagrams": 14,
     "markdown_files_changed": 8,
     "rendered_locally": true,
@@ -133,18 +133,129 @@
       "@mermaid-js/mermaid-cli": "12.2.0",
       "mermaid": "12.3.0"
     },
-    "scope": "Original 16 diagrams unchanged; 3 additional article diagrams rendered locally; formulas, code and logs retained as text."
+    "scope": "Original 16 documentation diagrams unchanged; all 13 article diagrams rendered locally. Formula, source, MIR and log excerpts retained as text."
   },
   "zhihu_drafts": {
-    "status": "DRAFT",
+    "status": "COMPLETE_DRAFT_SERIES",
     "series_planned_articles": 12,
     "complete_drafts": [
       "articles/zhihu/00-introduction.md",
-      "articles/zhihu/01-hardware.md"
+      "articles/zhihu/01-hardware.md",
+      "articles/zhihu/02-instruction-set.md",
+      "articles/zhihu/03-first-run.md",
+      "articles/zhihu/04-cuda-threads.md",
+      "articles/zhihu/05-llvm-ir.md",
+      "articles/zhihu/06-assembly.md",
+      "articles/zhihu/07-llvm-target.md",
+      "articles/zhihu/08-registers-mir.md",
+      "articles/zhihu/09-runtime.md",
+      "articles/zhihu/10-cycles-waveforms.md",
+      "articles/zhihu/11-experiments.md"
     ],
-    "article_diagrams_rendered": 3,
+    "articles": [
+      {
+        "number": 0,
+        "file": "articles/zhihu/00-introduction.md",
+        "title": "从 CUDA 到 RTL（0）：一行 CUDA 加法，怎样走到 GPU 电路里？",
+        "characters": 3442,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 1,
+        "file": "articles/zhihu/01-hardware.md",
+        "title": "从 CUDA 到 RTL（1）：先看硬件，一颗 32 lane 的 GPU 到底由什么组成？",
+        "characters": 4843,
+        "mermaid_diagrams": 2,
+        "status": "complete-draft"
+      },
+      {
+        "number": 2,
+        "file": "articles/zhihu/02-instruction-set.md",
+        "title": "从 CUDA 到 RTL（2）：这颗 GPU 听得懂什么？从 ADD 到 LOADG 的指令集",
+        "characters": 3279,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 3,
+        "file": "articles/zhihu/03-first-run.md",
+        "title": "从 CUDA 到 RTL（3）：不装 LLVM，先让 Vector Add 在 RTL 里跑起来",
+        "characters": 3281,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 4,
+        "file": "articles/zhihu/04-cuda-threads.md",
+        "title": "从 CUDA 到 RTL（4）：37 个元素，为什么要启动 64 个 CUDA 线程？",
+        "characters": 2879,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 5,
+        "file": "articles/zhihu/05-llvm-ir.md",
+        "title": "从 CUDA 到 RTL（5）：CUDA 变成 LLVM IR，索引、指针和 if 去了哪里？",
+        "characters": 3552,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 6,
+        "file": "articles/zhihu/06-assembly.md",
+        "title": "从 CUDA 到 RTL（6）：一行加法为何生成 31 条指令？逐行拆解汇编",
+        "characters": 3136,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 7,
+        "file": "articles/zhihu/07-llvm-target.md",
+        "title": "从 CUDA 到 RTL（7）：LLVM 怎样认识一颗新 GPU？从注册目标到选择指令",
+        "characters": 3760,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 8,
+        "file": "articles/zhihu/08-registers-mir.md",
+        "title": "从 CUDA 到 RTL（8）：V1 是谁分配的？用三份 MIR 看寄存器和伪指令",
+        "characters": 3473,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 9,
+        "file": "articles/zhihu/09-runtime.md",
+        "title": "从 CUDA 到 RTL（9）：<<<>>> 如何真正启动 RTL？拆开最小 CUDA runtime",
+        "characters": 3378,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 10,
+        "file": "articles/zhihu/10-cycles-waveforms.md",
+        "title": "从 CUDA 到 RTL（10）：为什么是 70 周期？用日志和波形检查执行过程",
+        "characters": 3282,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      },
+      {
+        "number": 11,
+        "file": "articles/zhihu/11-experiments.md",
+        "title": "从 CUDA 到 RTL（11）：从运行示例到修改示例，怎样验证一个小 GPU 项目",
+        "characters": 3874,
+        "mermaid_diagrams": 1,
+        "status": "complete-draft"
+      }
+    ],
+    "article_diagrams_rendered": 13,
     "links_checked": true,
+    "navigation_checked": true,
+    "assembly_article_matches_actual_31_instructions": true,
+    "ram_examples_match_existing_readback": true,
     "published_to_zhihu": false,
-    "scope": "Editorial content only; existing runtime measurements reused; no additional hardware execution counted."
+    "scope": "Editorial completion only; existing execution records reused; subtraction source experiment remains a reader exercise, not a new validation claim."
   }
 }

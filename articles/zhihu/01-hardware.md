@@ -168,3 +168,7 @@ n=37 时顺序执行两个 block，合计 70 周期。第二个 block 虽然只�
 下一篇将介绍这颗 GPU 的指令集，从 ADD、SREG、LOADG 和 SETMASK 开始，把今天认识的硬件部件与一条条指令对应起来。
 
 项目与源码：[cuda-to-rtl](https://gitee.com/linyongwei/cuda-to-rtl)、[硬件架构文档](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/docs/00-hardware-architecture.md)、[tiny_gpu.sv](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/engine/rtl/tiny_gpu.sv)、[验证记录](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/docs/validation.md)。
+
+---
+
+系列导航（仓库正文）：[系列目录](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/articles/zhihu/README.md) · [上一篇：第 0 篇](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/articles/zhihu/00-introduction.md) · [下一篇：第 2 篇](https://gitee.com/linyongwei/cuda-to-rtl/blob/main/articles/zhihu/02-instruction-set.md)
