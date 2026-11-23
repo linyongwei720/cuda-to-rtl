@@ -1,5 +1,7 @@
 # 04 · 指令怎样在 RTL 上执行
 
+前面的 [硬件架构](00-hardware-architecture.md) 和 [指令集](00-instruction-set.md) 已介绍机器的基本组成。本章沿 vector add 的实际指令镜像追踪一次执行。
+
 ## 先分清三个文件
 
 - `.s` 是给人看的 GPU 汇编文本。

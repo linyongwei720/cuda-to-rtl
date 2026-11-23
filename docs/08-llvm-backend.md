@@ -2,7 +2,7 @@
 
 这一章解释 `kernel.ll → program.s` 中间实际发生的事。目标是看懂：LLVM 为什么认识 Warp32，怎样把 IR 变成指令，谁决定 V1/V2，以及一条加载为何最终展开为四条汇编。
 
-先读过 [逐行对照](03-line-by-line.md) 会更容易。本章所有 Warp32 实现都能在仓库的 engine/compiler 中找到；三份 MIR 摘录由真实 LLVM 20.1.8 导出。
+先了解 [RTL 架构](00-hardware-architecture.md) 和 [指令集](00-instruction-set.md)，再读 [逐行对照](03-line-by-line.md)，最后进入本章。本章所有 Warp32 实现都能在仓库的 engine/compiler 中找到；三份 MIR 摘录由真实 LLVM 20.1.8 导出。
 
 ## 1. 后端接入有两件事
 

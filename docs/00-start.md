@@ -2,6 +2,8 @@
 
 目标：第一次得到 PASS，找到每一层的文件，并知道自己运行的是哪条路线。
 
+按课程顺序，先读 [RTL 硬件架构](00-hardware-architecture.md) 和 [指令集](00-instruction-set.md)，再进入本页。它们解释本次将启动怎样的核心，以及汇编里各条指令的含义。
+
 ## 准备
 
 - 能运行 `python --version`。轻量路线使用 Python 3.10+ 标准库；课程实测 Windows Python 3.13。
@@ -17,7 +19,7 @@ python scripts/lesson.py check
 python scripts/lesson.py rtl --n 37
 ```
 
-check 只做静态检查：固定快照的 SHA256、汇编与 HEX 的一致性、导入文件哈希和教程链接。它不代表硬件已执行。
+check 只做静态检查：固定快照的 SHA256、汇编与 HEX 的一致性、三份 MIR 摘录的输入绑定及哈希、导入文件哈希和教程链接。它不代表硬件已执行。
 
 rtl 会准备两组输入、重新汇编保存的程序、调用 Icarus 编译 SystemVerilog、运行电路、读回 RAM 并检查。两组的 N 都是 37，预期总计各有 74 次 lane 字读取、37 次 lane 字写入。
 

@@ -8,11 +8,28 @@
 
 教学硬件是 Warp32：每组 32 条 lane 共用一条指令，每条 lane 保存自己的数据。课程固定使用单 warp、每 block 32 线程、INT32 和片上 BRAM。现有证据是 Icarus Verilog 中的真实 RTL 仿真；FPGA 器件、板级运行、频率和带宽尚未验证。
 
+## 先认识硬件，再看编译器
+
+推荐顺序：**RTL 架构 → 指令集 ISA → 跑通例子 → CUDA → LLVM IR → 汇编逐行对照 → 执行与 LLVM 后端。**
+
+```text
+指令 ROM → 共享取指/译码/控制 → 32 条 lane 的寄存器和计算逻辑
+                                      ↕
+                              32 bank 同步数据 RAM
+                                      ↕
+                            testbench 上传、启动、读回
+```
+
+课程运行的核心有一个共享 PC、每 lane 8 个 32 位寄存器、64 字指令 ROM 和 1024 字数据 RAM。`ADD V3,V1,V2` 表示有效 lane 各自相加；`active_mask` 决定哪些 lane 能更新结果或访问数组。CUDA 并不生成这套电路，而是通过编译器产生它能执行的指令。
+
+先读 [预备一：RTL 硬件架构](docs/00-hardware-architecture.md)，认识模块、接口、bank、掩码和执行状态；再读 [预备二：指令集](docs/00-instruction-set.md)，理解 SREG、LOADG、ADD 等指令及其编码。之后再看 LLVM，就能知道编译器在为怎样的机器生成程序。
+
 ## 从哪里开始
 
 | 你的目标 | 入口 | 需要准备什么 |
 |---|---|---|
-| 先读懂每一层 | [逐行对照教程](docs/03-line-by-line.md) | 浏览器或文本编辑器 |
+| 先认识硬件和指令 | [RTL 架构](docs/00-hardware-architecture.md) → [指令集](docs/00-instruction-set.md) | 浏览器或文本编辑器 |
+| 对照 CUDA / IR / 汇编 | [逐行对照教程](docs/03-line-by-line.md) | 已了解基本寄存器、指令和掩码 |
 | 跑一次真实硬件仿真 | `python scripts/lesson.py rtl` | Python 3.10+、Icarus Verilog 的 `iverilog` / `vvp` |
 | 从 CUDA 源码重新编译并运行 | `python scripts/lesson.py cuda` | Windows、WSL Ubuntu 24.04、项目专用 LLVM/Clang、Icarus |
 
@@ -110,6 +127,8 @@ vector_add<<<(n + 31) / 32, 32>>>(da, db, dc, n);
 
 | 次序 | 教程 | 学完能回答什么 |
 |---|---|---|
+| 预备 1 | [RTL 硬件架构](docs/00-hardware-architecture.md) | 核心、ROM、寄存器、RAM 怎样配合？ |
+| 预备 2 | [指令集与编码](docs/00-instruction-set.md) | 指令怎样控制数据通路，操作数和地址是什么单位？ |
 | 0 | [准备与第一次运行](docs/00-start.md) | 怎样找到 PASS、日志和波形？ |
 | 1 | [CUDA 与主机程序](docs/01-cuda.md) | 每个线程做什么？`<<<>>>` 如何启动？ |
 | 2 | [LLVM IR 入门](docs/02-llvm-ir.md) | 向量、指针、intrinsic、掩码是什么意思？ |

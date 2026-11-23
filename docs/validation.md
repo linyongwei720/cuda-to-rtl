@@ -46,3 +46,9 @@ python scripts/verify.py
 发布的 MIR 函数体摘录与本次生成物逐字节一致，哈希和配置记录在 [backend/provenance.json](../examples/vector_add/backend/provenance.json)。完整 MIR 和原始命令留在 build/backend-walkthrough/。另以不存在的 SDK 验证失败路径：命令报错且 report.json 保持 FAIL。
 
 这次补充没有修改 engine 中的编译器或 RTL；运行的是编译器中间阶段检查，不将其计为新的硬件仿真次数。lesson.py check 已增加三份 MIR 摘录的哈希与输入 IR 绑定检查。
+
+## 硬件与 ISA 前置教程
+
+新增两篇预备章节，并将课程导航调整为先硬件架构、再指令集、再运行例子与 CUDA/LLVM。硬件参数、掩码、上下文和内存接口按当前打包的 tiny_gpu、banked_bram、ROM 及 testbench 源码逐项核对。
+
+指令集页的 10 个示例编码均已调用实际汇编器比对通过。每 block 35 周期、2 个指令等待周期和 2 个 LOAD 写回周期，以及两组 block 的读写数量，与已有真实 RTL 日志核对一致。文档链接和固定快照检查通过；未修改或重新验收其他指令扩展，不新增硬件执行次数。

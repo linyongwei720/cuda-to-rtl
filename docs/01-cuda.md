@@ -1,5 +1,7 @@
 # 01 · CUDA 内核和 CPU 主机程序
 
+预备知识：[RTL 架构](00-hardware-architecture.md) 与 [指令集](00-instruction-set.md)。先知道程序要交给什么机器执行，再看 CUDA 的线程语义。
+
 阅读 [vector_add.cu](../examples/vector_add/vector_add.cu)。同一个文件含两种程序：`__global__ vector_add` 在 GPU 上执行，main 和 check 在 CPU 上执行。
 
 ## 内核逐行阅读
