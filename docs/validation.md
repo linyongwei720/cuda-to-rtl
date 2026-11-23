@@ -28,6 +28,10 @@ python scripts/verify.py
 
 固定汇编的检查不代表重新执行 CUDA 编译。本机原始证据在 build/verification/report.json 及其各用例目录；可提交的精简摘要见 [validation.json](validation.json)。
 
+## 干净克隆检查
+
+在首次提交之后，从 Git 新克隆一份目录，实际重新通过 check、rtl --n 37 和 cuda --n 37。完整 CUDA 路线仍显式重用已有固定 SDK；两组主机启动均通过。这验证了课程入口能够从克隆后的相对目录找到源码、工具、RTL 与测试环境，没有依赖原 Warp32 工程的源码目录。
+
 ## 本次验证的边界
 
 - 使用已有固定 SDK 做新编译，没有从空目录重新构建整套 LLVM/Clang。setup-toolchain.ps1 及构建源码已提供，但该耗时路径不冒充本次已执行结果。

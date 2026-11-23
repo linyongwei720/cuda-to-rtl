@@ -87,5 +87,13 @@
       }
     }
   ],
-  "evidence_policy": "Raw logs, process receipts and waveforms remain under ignored build/. This file is a portable summary, not a substitute for rerunning the commands."
+  "evidence_policy": "Raw logs, process receipts and waveforms remain under ignored build/. This file is a portable summary, not a substitute for rerunning the commands.",
+  "clean_clone": {
+    "source_commit": "d89b921",
+    "static_check": "PASS",
+    "rtl_n37": "PASS",
+    "cuda_n37": "PASS",
+    "host_stdout": "RTL PASS blocks=2 cycles=70 lane_reads=74 lane_writes=37\nRTL PASS blocks=2 cycles=70 lane_reads=74 lane_writes=37\nHOST PASS N=37 normal/overflow through RTL\n",
+    "toolchain": "explicitly reused pinned LLVM/Clang 20.1.8 SDK"
+  }
 }
