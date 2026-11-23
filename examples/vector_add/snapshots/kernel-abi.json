@@ -1,0 +1,1 @@
+{"abi":"warp32-kernel-v2","arguments":[{"kind":"pointer","name":"arg0","slot":0},{"kind":"pointer","name":"arg1","slot":1},{"kind":"pointer","name":"arg2","slot":2},{"kind":"i32","name":"arg3","slot":3}],"block_dim":32,"entry":"vector_add","fp_mode":"none","memory_mode":"legacy","pointer_bits":32,"pointer_unit":"byte","shared_words":0,"simt_mode":"none"}

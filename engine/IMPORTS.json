@@ -1,0 +1,589 @@
+{
+  "source_project": "Warp32 RTL project, bounded teaching snapshot",
+  "captured_date": "2026-11-23",
+  "supported_lesson": "single-warp legacy ABI2 int32 vector_add",
+  "files": [
+    {
+      "path": "engine/tools/apply_llvm_overlay.py",
+      "sha256": "edd383c1dd23826f192301555d82c74e2097546830853961fc25da695b35815e",
+      "original_sha256": "a919e5ad1cbb19b8a63c8961fbdc5a49b34cd4b8e21ecd9a14c289a944b543b2",
+      "lf_sha256": "edd383c1dd23826f192301555d82c74e2097546830853961fc25da695b35815e"
+    },
+    {
+      "path": "engine/tools/atomic_isa.py",
+      "sha256": "a6135581a13978509628c245c2da9c9d04d1f72504ccb602c7e1e92bc98c2bd0",
+      "original_sha256": "a6135581a13978509628c245c2da9c9d04d1f72504ccb602c7e1e92bc98c2bd0",
+      "lf_sha256": "a6135581a13978509628c245c2da9c9d04d1f72504ccb602c7e1e92bc98c2bd0"
+    },
+    {
+      "path": "engine/tools/atomic_manifest_preflight.py",
+      "sha256": "311f6b134ba5cc5560188b9586a84a15352cb1dd397ec5eccb3556867a2043c9",
+      "original_sha256": "311f6b134ba5cc5560188b9586a84a15352cb1dd397ec5eccb3556867a2043c9",
+      "lf_sha256": "311f6b134ba5cc5560188b9586a84a15352cb1dd397ec5eccb3556867a2043c9"
+    },
+    {
+      "path": "engine/tools/atomic_mode.py",
+      "sha256": "6f837777669ba0daf79490954c361f4cd6363c1b70e733909b55b99973a56e4a",
+      "original_sha256": "6f837777669ba0daf79490954c361f4cd6363c1b70e733909b55b99973a56e4a",
+      "lf_sha256": "6f837777669ba0daf79490954c361f4cd6363c1b70e733909b55b99973a56e4a"
+    },
+    {
+      "path": "engine/tools/atomic_outputs.py",
+      "sha256": "4ed2ed19524b071fe3d329cb719dbbdd7638a42c0fa249471b1969c6ffed193e",
+      "original_sha256": "4ed2ed19524b071fe3d329cb719dbbdd7638a42c0fa249471b1969c6ffed193e",
+      "lf_sha256": "4ed2ed19524b071fe3d329cb719dbbdd7638a42c0fa249471b1969c6ffed193e"
+    },
+    {
+      "path": "engine/tools/compile_cuda.py",
+      "sha256": "a7d946d02065564fc7eea9bebfd3a514e7a025d919d6b654206751aeb1f3fcfd",
+      "original_sha256": "a7d946d02065564fc7eea9bebfd3a514e7a025d919d6b654206751aeb1f3fcfd",
+      "lf_sha256": "a7d946d02065564fc7eea9bebfd3a514e7a025d919d6b654206751aeb1f3fcfd"
+    },
+    {
+      "path": "engine/tools/compile_warp32.py",
+      "sha256": "b19384541201d8d680b931443d7fcf19027052b3c969b7d40b7c9d1b76ffbdf6",
+      "original_sha256": "5a32166d0ea0fd9738968bc5d6fbe92ec8ee6dbd3e8ce6887684295f767e15a9",
+      "lf_sha256": "b19384541201d8d680b931443d7fcf19027052b3c969b7d40b7c9d1b76ffbdf6"
+    },
+    {
+      "path": "engine/tools/cooperative_trace.py",
+      "sha256": "3a05c255b31c1e7a3587f05a674c2b239228b9569bfd0398192aa7b937a08f96",
+      "original_sha256": "3a05c255b31c1e7a3587f05a674c2b239228b9569bfd0398192aa7b937a08f96",
+      "lf_sha256": "3a05c255b31c1e7a3587f05a674c2b239228b9569bfd0398192aa7b937a08f96"
+    },
+    {
+      "path": "engine/tools/cuda_atomic_bounds.py",
+      "sha256": "0b0b93a0045d0dbfc7fee6d7482abbc3820bf060a721f219b4af5d657aa44dca",
+      "original_sha256": "0b0b93a0045d0dbfc7fee6d7482abbc3820bf060a721f219b4af5d657aa44dca",
+      "lf_sha256": "0b0b93a0045d0dbfc7fee6d7482abbc3820bf060a721f219b4af5d657aa44dca"
+    },
+    {
+      "path": "engine/tools/cuda_atomic_frontend.py",
+      "sha256": "0e20604f2f01fc33b331759256cdf1ea2ec2994bdf3770b5260f6344c4638dde",
+      "original_sha256": "0e20604f2f01fc33b331759256cdf1ea2ec2994bdf3770b5260f6344c4638dde",
+      "lf_sha256": "0e20604f2f01fc33b331759256cdf1ea2ec2994bdf3770b5260f6344c4638dde"
+    },
+    {
+      "path": "engine/tools/cuda_frontend.py",
+      "sha256": "0651f13d03c69049eea9c0ba5aa794f1d438cf049bac6a39aa81fb0e6b0bb179",
+      "original_sha256": "0651f13d03c69049eea9c0ba5aa794f1d438cf049bac6a39aa81fb0e6b0bb179",
+      "lf_sha256": "0651f13d03c69049eea9c0ba5aa794f1d438cf049bac6a39aa81fb0e6b0bb179"
+    },
+    {
+      "path": "engine/tools/cuda_runtime_bridge.py",
+      "sha256": "4410d1a236b946ad7aa42ff4ba753eeb8bf80a4f3884d2c04676d2ba5b831de6",
+      "original_sha256": "4410d1a236b946ad7aa42ff4ba753eeb8bf80a4f3884d2c04676d2ba5b831de6",
+      "lf_sha256": "4410d1a236b946ad7aa42ff4ba753eeb8bf80a4f3884d2c04676d2ba5b831de6"
+    },
+    {
+      "path": "engine/tools/elastic_multi_wave.py",
+      "sha256": "915b0440cdb411aedb14364163a6a0de4e9a849d8c01fbb3067566ffc0677313",
+      "original_sha256": "88f571be49beccca7e1b5fb460215535a82fe6831d227a1634758ff01230c054",
+      "lf_sha256": "915b0440cdb411aedb14364163a6a0de4e9a849d8c01fbb3067566ffc0677313"
+    },
+    {
+      "path": "engine/tools/elastic_runner.py",
+      "sha256": "447a2b3dbb233548f5a5571e285ef8aeda02b581c44f45acccec1a3d0ff32297",
+      "original_sha256": "068c8490c9fbd0892d9d68e2a095eecb1d53dbd86e341dc0ee4c40fc1a99cf38",
+      "lf_sha256": "447a2b3dbb233548f5a5571e285ef8aeda02b581c44f45acccec1a3d0ff32297"
+    },
+    {
+      "path": "engine/tools/elastic_wave.py",
+      "sha256": "36b2952513fcf8ba43d10cb5a23acd0e6f8d48516f5aff34e21876ea32aca0fe",
+      "original_sha256": "326d704d39b0c4e56adbac88270a26fac8ec0c6906b81957bc33dc97ad516742",
+      "lf_sha256": "36b2952513fcf8ba43d10cb5a23acd0e6f8d48516f5aff34e21876ea32aca0fe"
+    },
+    {
+      "path": "engine/tools/fp32_reference.py",
+      "sha256": "ee18c18831f588ef882d0496639fffdf02506613eb1c8d1e68c5e68785a274de",
+      "original_sha256": "ee18c18831f588ef882d0496639fffdf02506613eb1c8d1e68c5e68785a274de",
+      "lf_sha256": "ee18c18831f588ef882d0496639fffdf02506613eb1c8d1e68c5e68785a274de"
+    },
+    {
+      "path": "engine/tools/fp32_rtl.py",
+      "sha256": "6dec299409fbab8fc237fa443435b16c5661ebb15da2d6c5fb124973a40de394",
+      "original_sha256": "6dec299409fbab8fc237fa443435b16c5661ebb15da2d6c5fb124973a40de394",
+      "lf_sha256": "6dec299409fbab8fc237fa443435b16c5661ebb15da2d6c5fb124973a40de394"
+    },
+    {
+      "path": "engine/tools/fp32_wave.py",
+      "sha256": "99724a4a8ee2967ffc5b01c4610c03ff149209d6a4fc056dd44a4ee2ac4d2a91",
+      "original_sha256": "99724a4a8ee2967ffc5b01c4610c03ff149209d6a4fc056dd44a4ee2ac4d2a91",
+      "lf_sha256": "99724a4a8ee2967ffc5b01c4610c03ff149209d6a4fc056dd44a4ee2ac4d2a91"
+    },
+    {
+      "path": "engine/tools/fp_mode.py",
+      "sha256": "beb1e3381f11dbe072f6e548fe14d28be652dfa470825db1e2a7cd2e9b49dd39",
+      "original_sha256": "beb1e3381f11dbe072f6e548fe14d28be652dfa470825db1e2a7cd2e9b49dd39",
+      "lf_sha256": "beb1e3381f11dbe072f6e548fe14d28be652dfa470825db1e2a7cd2e9b49dd39"
+    },
+    {
+      "path": "engine/tools/kernel_layout.py",
+      "sha256": "d4ea0c128fadf029e4459266f4b0952d45b9ddbbfc46c0b74d0ee145ed5bbf44",
+      "original_sha256": "d4ea0c128fadf029e4459266f4b0952d45b9ddbbfc46c0b74d0ee145ed5bbf44",
+      "lf_sha256": "d4ea0c128fadf029e4459266f4b0952d45b9ddbbfc46c0b74d0ee145ed5bbf44"
+    },
+    {
+      "path": "engine/tools/launch_abi.py",
+      "sha256": "92207f60b7ca6ebf9032408bbe0afd0adbb3bcd0fa105fd43967a0faef533d39",
+      "original_sha256": "2dfb999628ccc0b4e8a1138262cb7ffb6c92c3907b3a90506bf9630d7e26316f",
+      "lf_sha256": "92207f60b7ca6ebf9032408bbe0afd0adbb3bcd0fa105fd43967a0faef533d39"
+    },
+    {
+      "path": "engine/tools/memory_mode.py",
+      "sha256": "33b60a5d40f87aa7e40c1c24fab44179250887f61fff9633a5506ee5eaebea32",
+      "original_sha256": "6027524ccd4e37def9d8be21e5d41cec2227fe19896fe2901422cfbe462db267",
+      "lf_sha256": "33b60a5d40f87aa7e40c1c24fab44179250887f61fff9633a5506ee5eaebea32"
+    },
+    {
+      "path": "engine/tools/multiwarp_trace.py",
+      "sha256": "03573880e8db9f1c7a088626445b5955f016e7fe20a33186bec869efe234ce0c",
+      "original_sha256": "03573880e8db9f1c7a088626445b5955f016e7fe20a33186bec869efe234ce0c",
+      "lf_sha256": "03573880e8db9f1c7a088626445b5955f016e7fe20a33186bec869efe234ce0c"
+    },
+    {
+      "path": "engine/tools/process_output.py",
+      "sha256": "06662812b0b36831bfa8e23a1b90eba17268bc4e48c306256d2628865c4fc014",
+      "original_sha256": "06662812b0b36831bfa8e23a1b90eba17268bc4e48c306256d2628865c4fc014",
+      "lf_sha256": "06662812b0b36831bfa8e23a1b90eba17268bc4e48c306256d2628865c4fc014"
+    },
+    {
+      "path": "engine/tools/ptx_atomic_frontend.py",
+      "sha256": "611f5e1fe28748ccb1b5c956ad571e26e69268153b898cc0a05b14b4e5ee7ff8",
+      "original_sha256": "611f5e1fe28748ccb1b5c956ad571e26e69268153b898cc0a05b14b4e5ee7ff8",
+      "lf_sha256": "611f5e1fe28748ccb1b5c956ad571e26e69268153b898cc0a05b14b4e5ee7ff8"
+    },
+    {
+      "path": "engine/tools/ptx_frontend.py",
+      "sha256": "481e89343e13828bfc7be11f02ae286ca63dacfd2915f2814bfcdfd0a0dff5b8",
+      "original_sha256": "481e89343e13828bfc7be11f02ae286ca63dacfd2915f2814bfcdfd0a0dff5b8",
+      "lf_sha256": "481e89343e13828bfc7be11f02ae286ca63dacfd2915f2814bfcdfd0a0dff5b8"
+    },
+    {
+      "path": "engine/tools/run_compiled_kernel.py",
+      "sha256": "40b64e3652a5da87301f3bac2cf404620fcee98ea8d96e085b328ce49a8a8fd0",
+      "original_sha256": "ad627c24677e5264e250d50a0dc1efdc5ec285e8cc35dc9f9fe962e32cacba11",
+      "lf_sha256": "40b64e3652a5da87301f3bac2cf404620fcee98ea8d96e085b328ce49a8a8fd0"
+    },
+    {
+      "path": "engine/tools/shuffle_isa.py",
+      "sha256": "bbdcf8c79f51131996776bc5c40d06c442c9a5bb9c693a3b38e0903156b63b47",
+      "original_sha256": "bbdcf8c79f51131996776bc5c40d06c442c9a5bb9c693a3b38e0903156b63b47",
+      "lf_sha256": "bbdcf8c79f51131996776bc5c40d06c442c9a5bb9c693a3b38e0903156b63b47"
+    },
+    {
+      "path": "engine/tools/shuffle_mode.py",
+      "sha256": "e953b229b24ffbf835f8db463affed915131945d5c6807fd6a7cdf7e0c7f03ca",
+      "original_sha256": "e953b229b24ffbf835f8db463affed915131945d5c6807fd6a7cdf7e0c7f03ca",
+      "lf_sha256": "e953b229b24ffbf835f8db463affed915131945d5c6807fd6a7cdf7e0c7f03ca"
+    },
+    {
+      "path": "engine/tools/simt_isa.py",
+      "sha256": "26697cbced2fe5ba9c35bf873fed615af9e81cf098832cb29c160daec97132f8",
+      "original_sha256": "c3c5b923c430a6426db3813c429d1d11c8fbdd0beafe7ab1b83e7096103ded81",
+      "lf_sha256": "26697cbced2fe5ba9c35bf873fed615af9e81cf098832cb29c160daec97132f8"
+    },
+    {
+      "path": "engine/tools/simt_mode.py",
+      "sha256": "c9b682439800f8ececce549077663712cebe9c0c225287b5ff953cb041f16d53",
+      "original_sha256": "c9b682439800f8ececce549077663712cebe9c0c225287b5ff953cb041f16d53",
+      "lf_sha256": "c9b682439800f8ececce549077663712cebe9c0c225287b5ff953cb041f16d53"
+    },
+    {
+      "path": "engine/tools/simt_multi_wave.py",
+      "sha256": "634dfdffdf214290fb0019346fa6918a5b95e3915305e0012c0ee27f9ef313a4",
+      "original_sha256": "1722ec922109fa271f281f729c1ab93ceba737d900cf0932f7e1c30112ba5b73",
+      "lf_sha256": "634dfdffdf214290fb0019346fa6918a5b95e3915305e0012c0ee27f9ef313a4"
+    },
+    {
+      "path": "engine/tools/simt_wave.py",
+      "sha256": "cd764697755926c145f38c83cd283adc5a04ff023a82c2090d2d1817ae8a3a54",
+      "original_sha256": "d1b6661ca27a04bc900c4c1c161ff7d19fcc640ddce636dfc74cb4c81de5cca5",
+      "lf_sha256": "cd764697755926c145f38c83cd283adc5a04ff023a82c2090d2d1817ae8a3a54"
+    },
+    {
+      "path": "engine/tools/test_cooperative.py",
+      "sha256": "5224f5795fed8790ac113af9b11cc12bc18117daa267611ff2d484e3aa17239a",
+      "original_sha256": "5224f5795fed8790ac113af9b11cc12bc18117daa267611ff2d484e3aa17239a",
+      "lf_sha256": "5224f5795fed8790ac113af9b11cc12bc18117daa267611ff2d484e3aa17239a"
+    },
+    {
+      "path": "engine/tools/triton_atomic_frontend.py",
+      "sha256": "bf16708d77a870f0ebe73c2fc53bbdb065fd545584b1a9549fd928a6aec80ec4",
+      "original_sha256": "bf16708d77a870f0ebe73c2fc53bbdb065fd545584b1a9549fd928a6aec80ec4",
+      "lf_sha256": "bf16708d77a870f0ebe73c2fc53bbdb065fd545584b1a9549fd928a6aec80ec4"
+    },
+    {
+      "path": "engine/tools/triton_atomic_ordering.py",
+      "sha256": "7d05a440798f7264910b062c53b8bd7a09ec6975051257936e2839391ae0a613",
+      "original_sha256": "7d05a440798f7264910b062c53b8bd7a09ec6975051257936e2839391ae0a613",
+      "lf_sha256": "7d05a440798f7264910b062c53b8bd7a09ec6975051257936e2839391ae0a613"
+    },
+    {
+      "path": "engine/tools/triton_frontend.py",
+      "sha256": "0744d86d6eef323ce2fe93ce82ec35521545310a2a92364c85bad61cd3f50e60",
+      "original_sha256": "0744d86d6eef323ce2fe93ce82ec35521545310a2a92364c85bad61cd3f50e60",
+      "lf_sha256": "0744d86d6eef323ce2fe93ce82ec35521545310a2a92364c85bad61cd3f50e60"
+    },
+    {
+      "path": "engine/tools/triton_matmul.py",
+      "sha256": "1e96f4c963c4e185541b8aba92b6058ad011a240f0c8ac5908d68030d92c9718",
+      "original_sha256": "1e96f4c963c4e185541b8aba92b6058ad011a240f0c8ac5908d68030d92c9718",
+      "lf_sha256": "1e96f4c963c4e185541b8aba92b6058ad011a240f0c8ac5908d68030d92c9718"
+    },
+    {
+      "path": "engine/tools/triton_matrix.py",
+      "sha256": "c8460dde686e6fe5fd15cb2415c4713dff85e3909bc49b55d3b0ce1bb9440e43",
+      "original_sha256": "c8460dde686e6fe5fd15cb2415c4713dff85e3909bc49b55d3b0ce1bb9440e43",
+      "lf_sha256": "c8460dde686e6fe5fd15cb2415c4713dff85e3909bc49b55d3b0ce1bb9440e43"
+    },
+    {
+      "path": "engine/tools/triton_matrix_cases.py",
+      "sha256": "430ae619ad48f1fcdcd75ffe372602d3ed4bdca1b333feee7e2c3346a6f9b3f5",
+      "original_sha256": "430ae619ad48f1fcdcd75ffe372602d3ed4bdca1b333feee7e2c3346a6f9b3f5",
+      "lf_sha256": "430ae619ad48f1fcdcd75ffe372602d3ed4bdca1b333feee7e2c3346a6f9b3f5"
+    },
+    {
+      "path": "engine/tools/triton_reduce_frontend.py",
+      "sha256": "d575f41d6f07bfc4fe22b80a15e6663e8b6ca90927670a91fe9ace5aac6d26b6",
+      "original_sha256": "d575f41d6f07bfc4fe22b80a15e6663e8b6ca90927670a91fe9ace5aac6d26b6",
+      "lf_sha256": "d575f41d6f07bfc4fe22b80a15e6663e8b6ca90927670a91fe9ace5aac6d26b6"
+    },
+    {
+      "path": "engine/tools/triton_regions.py",
+      "sha256": "9bd636a4847d9830b3e5d35b0ca454e5c1f13c1d9602459216ec4418471c3391",
+      "original_sha256": "9bd636a4847d9830b3e5d35b0ca454e5c1f13c1d9602459216ec4418471c3391",
+      "lf_sha256": "9bd636a4847d9830b3e5d35b0ca454e5c1f13c1d9602459216ec4418471c3391"
+    },
+    {
+      "path": "engine/tools/vcd_stream.py",
+      "sha256": "31b8ca050331266e9b510701e2d19cde89e5debffeb37f6ab784b45fa6ae8948",
+      "original_sha256": "31b8ca050331266e9b510701e2d19cde89e5debffeb37f6ab784b45fa6ae8948",
+      "lf_sha256": "31b8ca050331266e9b510701e2d19cde89e5debffeb37f6ab784b45fa6ae8948"
+    },
+    {
+      "path": "engine/tools/verify_cooperative.py",
+      "sha256": "48138c23bb4a3d268dc5e8c962b653a93d92421395b2ae5b9c30f1ff8acb75ec",
+      "original_sha256": "48138c23bb4a3d268dc5e8c962b653a93d92421395b2ae5b9c30f1ff8acb75ec",
+      "lf_sha256": "48138c23bb4a3d268dc5e8c962b653a93d92421395b2ae5b9c30f1ff8acb75ec"
+    },
+    {
+      "path": "engine/tools/warp32_asm.py",
+      "sha256": "fdc864b883775c0264bd47b6a2a2fd6a2d905b9f1894c940f38a283b51a9cb1b",
+      "original_sha256": "fdc864b883775c0264bd47b6a2a2fd6a2d905b9f1894c940f38a283b51a9cb1b",
+      "lf_sha256": "fdc864b883775c0264bd47b6a2a2fd6a2d905b9f1894c940f38a283b51a9cb1b"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/CMakeLists.txt",
+      "sha256": "d4e3371a725d18ce382b74b2e7e893aab838d707b161c314bf6e37c0fbf37e49",
+      "original_sha256": "5fdd1110e678c406cce35683290ebe083ff447aa1c2aef4dc5abac01ff6bfeff",
+      "lf_sha256": "d4e3371a725d18ce382b74b2e7e893aab838d707b161c314bf6e37c0fbf37e49"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/MCTargetDesc/CMakeLists.txt",
+      "sha256": "5417ca743d3bd13a2bb0aff5c9d972c620625e39a705b77b5c4172e21938cd38",
+      "original_sha256": "5417ca743d3bd13a2bb0aff5c9d972c620625e39a705b77b5c4172e21938cd38",
+      "lf_sha256": "5417ca743d3bd13a2bb0aff5c9d972c620625e39a705b77b5c4172e21938cd38"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/MCTargetDesc/Warp32InstPrinter.cpp",
+      "sha256": "d4f21bbab4922853da318d12bc02b077ac1354bace203f886cd1edec19138aae",
+      "original_sha256": "d4f21bbab4922853da318d12bc02b077ac1354bace203f886cd1edec19138aae",
+      "lf_sha256": "d4f21bbab4922853da318d12bc02b077ac1354bace203f886cd1edec19138aae"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/MCTargetDesc/Warp32InstPrinter.h",
+      "sha256": "e029bdac470707f6f7c2b3da5881bcf6e930c32f19c9105d9d38fbe3b09bb488",
+      "original_sha256": "e029bdac470707f6f7c2b3da5881bcf6e930c32f19c9105d9d38fbe3b09bb488",
+      "lf_sha256": "e029bdac470707f6f7c2b3da5881bcf6e930c32f19c9105d9d38fbe3b09bb488"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/MCTargetDesc/Warp32MCTargetDesc.cpp",
+      "sha256": "acb93a374e43d81646b6734ff12b816644a1e28e940e8495b363ea593deb643d",
+      "original_sha256": "acb93a374e43d81646b6734ff12b816644a1e28e940e8495b363ea593deb643d",
+      "lf_sha256": "acb93a374e43d81646b6734ff12b816644a1e28e940e8495b363ea593deb643d"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/MCTargetDesc/Warp32MCTargetDesc.h",
+      "sha256": "d29a53c4ed07f54c48103b1fc07cbd35f9443e7d8d8425af68ac76a937112102",
+      "original_sha256": "d29a53c4ed07f54c48103b1fc07cbd35f9443e7d8d8425af68ac76a937112102",
+      "lf_sha256": "d29a53c4ed07f54c48103b1fc07cbd35f9443e7d8d8425af68ac76a937112102"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/TargetInfo/CMakeLists.txt",
+      "sha256": "1a8b557c299ae9c9c6b0c3cc22736c268aacff09d59b8ea4011d9a8aa11ab6af",
+      "original_sha256": "1a8b557c299ae9c9c6b0c3cc22736c268aacff09d59b8ea4011d9a8aa11ab6af",
+      "lf_sha256": "1a8b557c299ae9c9c6b0c3cc22736c268aacff09d59b8ea4011d9a8aa11ab6af"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/TargetInfo/Warp32TargetInfo.cpp",
+      "sha256": "95996f08835240b52b63231dff2d762821c0d37c3b7b11d601983a6cc9a4f26e",
+      "original_sha256": "95996f08835240b52b63231dff2d762821c0d37c3b7b11d601983a6cc9a4f26e",
+      "lf_sha256": "95996f08835240b52b63231dff2d762821c0d37c3b7b11d601983a6cc9a4f26e"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/TargetInfo/Warp32TargetInfo.h",
+      "sha256": "7a7010c9fc926c66584304b76a5ec9b636168c353e143f85cb99fe0ec350ac61",
+      "original_sha256": "7a7010c9fc926c66584304b76a5ec9b636168c353e143f85cb99fe0ec350ac61",
+      "lf_sha256": "7a7010c9fc926c66584304b76a5ec9b636168c353e143f85cb99fe0ec350ac61"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32.td",
+      "sha256": "913d1ffe6fd6c389446aa07c97d9341b2a3598e67fd4834150d0244ec6c34106",
+      "original_sha256": "913d1ffe6fd6c389446aa07c97d9341b2a3598e67fd4834150d0244ec6c34106",
+      "lf_sha256": "913d1ffe6fd6c389446aa07c97d9341b2a3598e67fd4834150d0244ec6c34106"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32AsmPrinter.cpp",
+      "sha256": "2c4812c7da004d27053b2980220e6ca2ab4b019145046279ef8bfaf597f65af6",
+      "original_sha256": "da57d92318bd38a771d3a22a7b4f8f6860031b8f2179a418b1f4765c42f5e434",
+      "lf_sha256": "2c4812c7da004d27053b2980220e6ca2ab4b019145046279ef8bfaf597f65af6"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32FrameLowering.cpp",
+      "sha256": "8dec85fe2713772088c3da159720095dd1286e9a2bb94dfdefcb98defb7473a8",
+      "original_sha256": "8dec85fe2713772088c3da159720095dd1286e9a2bb94dfdefcb98defb7473a8",
+      "lf_sha256": "8dec85fe2713772088c3da159720095dd1286e9a2bb94dfdefcb98defb7473a8"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32FrameLowering.h",
+      "sha256": "65f939ac5449ae64e7a540e8e08b7528dc9d67157772a97679081ce2e9db55ca",
+      "original_sha256": "65f939ac5449ae64e7a540e8e08b7528dc9d67157772a97679081ce2e9db55ca",
+      "lf_sha256": "65f939ac5449ae64e7a540e8e08b7528dc9d67157772a97679081ce2e9db55ca"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32InstrInfo.cpp",
+      "sha256": "f79c31c7a3be12d528f0b9c8b4e4e732a21d4ff9670641f7f7db6dc7726aca18",
+      "original_sha256": "8ff9214e90777a115a61d6c67f370a2ff01e7617eb8c53d7e868c850e40e9042",
+      "lf_sha256": "f79c31c7a3be12d528f0b9c8b4e4e732a21d4ff9670641f7f7db6dc7726aca18"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32InstrInfo.h",
+      "sha256": "53cbbf977dcbc49884fbc4c2b03a89c658e1a2166a6330b3dd12f27a27005b3d",
+      "original_sha256": "53cbbf977dcbc49884fbc4c2b03a89c658e1a2166a6330b3dd12f27a27005b3d",
+      "lf_sha256": "53cbbf977dcbc49884fbc4c2b03a89c658e1a2166a6330b3dd12f27a27005b3d"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32InstrInfo.td",
+      "sha256": "69945303d017daa7b79a22476e7c7df5a94cc5244380ec970515366b89e9d60c",
+      "original_sha256": "750eb37b53b1e96515a101755c3291c009033c29f0e591d11ea740a03cd99f97",
+      "lf_sha256": "69945303d017daa7b79a22476e7c7df5a94cc5244380ec970515366b89e9d60c"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32ISelDAGToDAG.cpp",
+      "sha256": "27caac3df9f6439360ad78b3c4cd49bbddb8a81fda8a2f9ea111d16b5671f566",
+      "original_sha256": "f7eb24289ca0e70aa6d9a86c4d2f1710f46124a6e7d83ad145986e371cf0a650",
+      "lf_sha256": "27caac3df9f6439360ad78b3c4cd49bbddb8a81fda8a2f9ea111d16b5671f566"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32ISelLowering.cpp",
+      "sha256": "ab46ccfe7e75e093283f5c9b90a07fb3fbe413939673cc9381ef100732a3897b",
+      "original_sha256": "b548dbf698899b3ba1a73b373919aab4d83cf44dd39dc9741542f7a9a9bca32f",
+      "lf_sha256": "ab46ccfe7e75e093283f5c9b90a07fb3fbe413939673cc9381ef100732a3897b"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32ISelLowering.h",
+      "sha256": "307083696382aae83e601e30797e90a232ee0c46eef7052e7663048487b8deda",
+      "original_sha256": "0f1cc6499a8ae90f7694668ef9b9159e769e9d4eb3b44d79e4e0636db8013a31",
+      "lf_sha256": "307083696382aae83e601e30797e90a232ee0c46eef7052e7663048487b8deda"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32RegisterInfo.cpp",
+      "sha256": "e18d97ca2d6c8cb93795fe6465f5ab798fcdbd47d7360e54e5cb1d5b857e8a3c",
+      "original_sha256": "e18d97ca2d6c8cb93795fe6465f5ab798fcdbd47d7360e54e5cb1d5b857e8a3c",
+      "lf_sha256": "e18d97ca2d6c8cb93795fe6465f5ab798fcdbd47d7360e54e5cb1d5b857e8a3c"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32RegisterInfo.h",
+      "sha256": "122022b1840f0e0ed7b266a60a0b88113823b8ff05c55198bbf75c7fbb925780",
+      "original_sha256": "122022b1840f0e0ed7b266a60a0b88113823b8ff05c55198bbf75c7fbb925780",
+      "lf_sha256": "122022b1840f0e0ed7b266a60a0b88113823b8ff05c55198bbf75c7fbb925780"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32RegisterInfo.td",
+      "sha256": "28e705b2695cb300ec8abeb3b8fe108c6d54618e13140f138a72e2fed19de55d",
+      "original_sha256": "37a6b37fc1197c1dac4cfeaa84c836d41c87ead5f0d356194c3e2ce212ae8260",
+      "lf_sha256": "28e705b2695cb300ec8abeb3b8fe108c6d54618e13140f138a72e2fed19de55d"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32SIMT.cpp",
+      "sha256": "248d2063661cd35c59e3c06c1815d42beff6d821131da7848a9e0cfd0ecb54f3",
+      "original_sha256": "248d2063661cd35c59e3c06c1815d42beff6d821131da7848a9e0cfd0ecb54f3",
+      "lf_sha256": "248d2063661cd35c59e3c06c1815d42beff6d821131da7848a9e0cfd0ecb54f3"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32SIMT.h",
+      "sha256": "6199489472af1c10c19380bf033ca35d3727667f958cbc223dd528e19faad8b0",
+      "original_sha256": "6199489472af1c10c19380bf033ca35d3727667f958cbc223dd528e19faad8b0",
+      "lf_sha256": "6199489472af1c10c19380bf033ca35d3727667f958cbc223dd528e19faad8b0"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32Subtarget.cpp",
+      "sha256": "a2740b4076b93b3f30adb14f86abd2f28072e51f3d88e00ae9d4859189f2e4c9",
+      "original_sha256": "a2740b4076b93b3f30adb14f86abd2f28072e51f3d88e00ae9d4859189f2e4c9",
+      "lf_sha256": "a2740b4076b93b3f30adb14f86abd2f28072e51f3d88e00ae9d4859189f2e4c9"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32Subtarget.h",
+      "sha256": "8049c7b4f71ab4af1486532b9c19c2296a218ee153d567ed6e894231a1060efa",
+      "original_sha256": "8049c7b4f71ab4af1486532b9c19c2296a218ee153d567ed6e894231a1060efa",
+      "lf_sha256": "8049c7b4f71ab4af1486532b9c19c2296a218ee153d567ed6e894231a1060efa"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32TargetMachine.cpp",
+      "sha256": "142c6fee2f1df8399d0b0261162e1f32e9b7a97cc9a1b6d8c67c73a052f1ae2d",
+      "original_sha256": "142c6fee2f1df8399d0b0261162e1f32e9b7a97cc9a1b6d8c67c73a052f1ae2d",
+      "lf_sha256": "142c6fee2f1df8399d0b0261162e1f32e9b7a97cc9a1b6d8c67c73a052f1ae2d"
+    },
+    {
+      "path": "engine/compiler/llvm-target/Warp32/Warp32TargetMachine.h",
+      "sha256": "767e52bdcb2680963926870a71325c1faa2e076ca9b0426ccbf54abfec448678",
+      "original_sha256": "767e52bdcb2680963926870a71325c1faa2e076ca9b0426ccbf54abfec448678",
+      "lf_sha256": "767e52bdcb2680963926870a71325c1faa2e076ca9b0426ccbf54abfec448678"
+    },
+    {
+      "path": "engine/compiler/llvm-ir/IntrinsicsWarp32.td",
+      "sha256": "2ff5e695f15724bc4b06d9199fe744b5919e88bb827027eccb601cda9ea29760",
+      "original_sha256": "b513269be72671807839802d8fc9f90d6bec40f0cba333a4a27a8f5e6c45f4da",
+      "lf_sha256": "2ff5e695f15724bc4b06d9199fe744b5919e88bb827027eccb601cda9ea29760"
+    },
+    {
+      "path": "engine/compiler/patches/llvm-20.1.8-warp32-intrinsics.files.json",
+      "sha256": "8e82f7838b271670314f26a666b67ec85021838886f41b5318c6d363fa687d50",
+      "original_sha256": "e827726b6a76d88f23c9d7fff5c58c4beade71b4625e8cb6fc81a0cc05d32902",
+      "lf_sha256": "8e82f7838b271670314f26a666b67ec85021838886f41b5318c6d363fa687d50"
+    },
+    {
+      "path": "engine/compiler/patches/llvm-20.1.8-warp32-intrinsics.patch",
+      "sha256": "6a7b8bb2096bf958aa1842bb5fef5c11f257932909bd7d82c1c623698e39c29f",
+      "original_sha256": "6a7b8bb2096bf958aa1842bb5fef5c11f257932909bd7d82c1c623698e39c29f",
+      "lf_sha256": "6a7b8bb2096bf958aa1842bb5fef5c11f257932909bd7d82c1c623698e39c29f"
+    },
+    {
+      "path": "engine/compiler/patches/llvm-20.1.8-warp32-triple.files.json",
+      "sha256": "b1532a86814ef1b01e23a941136f0fff63399d0bdcf7433eed999895af57921b",
+      "original_sha256": "bd5d02573c3bceffa9ba6c22fff70dedd428d390ddb6a5622ba11d69702803b0",
+      "lf_sha256": "b1532a86814ef1b01e23a941136f0fff63399d0bdcf7433eed999895af57921b"
+    },
+    {
+      "path": "engine/compiler/patches/llvm-20.1.8-warp32-triple.patch",
+      "sha256": "0c61457a942a5847beaa916b2ffe3b04f0f8c3276b0435acca1a5109476826bd",
+      "original_sha256": "0c61457a942a5847beaa916b2ffe3b04f0f8c3276b0435acca1a5109476826bd",
+      "lf_sha256": "0c61457a942a5847beaa916b2ffe3b04f0f8c3276b0435acca1a5109476826bd"
+    },
+    {
+      "path": "engine/compiler/patches/README.md",
+      "sha256": "60d220c6230fdf1fe4463ce6b606ff2210861f2a5d808b382fc46ce7d55c3235",
+      "original_sha256": "60d220c6230fdf1fe4463ce6b606ff2210861f2a5d808b382fc46ce7d55c3235",
+      "lf_sha256": "60d220c6230fdf1fe4463ce6b606ff2210861f2a5d808b382fc46ce7d55c3235"
+    },
+    {
+      "path": "engine/compiler/toolchain.lock.json",
+      "sha256": "cc707f9fd1cc03872bf7c6bccca9267c62e2a382c55d323daeab6b75a4731d63",
+      "original_sha256": "cc707f9fd1cc03872bf7c6bccca9267c62e2a382c55d323daeab6b75a4731d63",
+      "lf_sha256": "cc707f9fd1cc03872bf7c6bccca9267c62e2a382c55d323daeab6b75a4731d63"
+    },
+    {
+      "path": "engine/compiler/toolchain_probe.py",
+      "sha256": "4b9c4e1956ee3f1632ab84c18ee0728b9713d1a2367c02a4d807e10bbb557fcf",
+      "original_sha256": "4b9c4e1956ee3f1632ab84c18ee0728b9713d1a2367c02a4d807e10bbb557fcf",
+      "lf_sha256": "4b9c4e1956ee3f1632ab84c18ee0728b9713d1a2367c02a4d807e10bbb557fcf"
+    },
+    {
+      "path": "engine/compiler/llvm-version.txt",
+      "sha256": "0decb06f3f82f332e00d1616b4e30f287ff0ffa8b4d4fc382993976d2996cc4e",
+      "original_sha256": "0decb06f3f82f332e00d1616b4e30f287ff0ffa8b4d4fc382993976d2996cc4e",
+      "lf_sha256": "0decb06f3f82f332e00d1616b4e30f287ff0ffa8b4d4fc382993976d2996cc4e"
+    },
+    {
+      "path": "engine/runtime/warp32_runtime.cpp",
+      "sha256": "584fb1a869dc58255b714e187ef4f8c99c336b9226b7a9bcee686926617b7c7e",
+      "original_sha256": "584fb1a869dc58255b714e187ef4f8c99c336b9226b7a9bcee686926617b7c7e",
+      "lf_sha256": "584fb1a869dc58255b714e187ef4f8c99c336b9226b7a9bcee686926617b7c7e"
+    },
+    {
+      "path": "engine/runtime/include/cuda_runtime.h",
+      "sha256": "eec4260bd1641c6fb41787844d96b4bca95dc68a479ed7972eebfb8877d8735a",
+      "original_sha256": "eec4260bd1641c6fb41787844d96b4bca95dc68a479ed7972eebfb8877d8735a",
+      "lf_sha256": "eec4260bd1641c6fb41787844d96b4bca95dc68a479ed7972eebfb8877d8735a"
+    },
+    {
+      "path": "engine/runtime/include/warp32_atomic_builtins.h",
+      "sha256": "380450589527fb080e803ba92e54ce60ee15ebd5f08a3d4c89a66cca35082726",
+      "original_sha256": "380450589527fb080e803ba92e54ce60ee15ebd5f08a3d4c89a66cca35082726",
+      "lf_sha256": "380450589527fb080e803ba92e54ce60ee15ebd5f08a3d4c89a66cca35082726"
+    },
+    {
+      "path": "engine/rtl/tiny_gpu.sv",
+      "sha256": "81c7c31db67f2decd7673a570726f30bd2751bbf54e92fa538c1efe81b5b4059",
+      "original_sha256": "8b1dcc96a8ad4b8ba01f698c8eced74d73999fd1b3fb568471f8989c6fe1a5fc",
+      "lf_sha256": "81c7c31db67f2decd7673a570726f30bd2751bbf54e92fa538c1efe81b5b4059"
+    },
+    {
+      "path": "engine/rtl/int8_matrix_unit.sv",
+      "sha256": "3146e38a4cea31508ceaab0bfa96f2df46d7b5ea7750189813c88aa0b4cb171d",
+      "original_sha256": "3146e38a4cea31508ceaab0bfa96f2df46d7b5ea7750189813c88aa0b4cb171d",
+      "lf_sha256": "3146e38a4cea31508ceaab0bfa96f2df46d7b5ea7750189813c88aa0b4cb171d"
+    },
+    {
+      "path": "engine/rtl/banked_bram.sv",
+      "sha256": "95c434284f9db239a7b553c39b9fd06fb54d82a21c9cfefbe91175b822b19fd0",
+      "original_sha256": "95c434284f9db239a7b553c39b9fd06fb54d82a21c9cfefbe91175b822b19fd0",
+      "lf_sha256": "95c434284f9db239a7b553c39b9fd06fb54d82a21c9cfefbe91175b822b19fd0"
+    },
+    {
+      "path": "engine/rtl/sync_instruction_rom.sv",
+      "sha256": "7e04872b45eaf6cd837a0c92e902b817f7d2cdf20f47c598aa509fc7f4dba130",
+      "original_sha256": "7e04872b45eaf6cd837a0c92e902b817f7d2cdf20f47c598aa509fc7f4dba130",
+      "lf_sha256": "7e04872b45eaf6cd837a0c92e902b817f7d2cdf20f47c598aa509fc7f4dba130"
+    },
+    {
+      "path": "engine/tb/tb_compiled_kernel.sv",
+      "sha256": "dd65f4dd21931cd3c4fc82cad484181273dd4bafe9b14192624a6eccdf36226e",
+      "original_sha256": "8cd3fdf04ebbe63525f105b72aa8286240f0e10b03516789dfd79e9e7d4e19d3",
+      "lf_sha256": "dd65f4dd21931cd3c4fc82cad484181273dd4bafe9b14192624a6eccdf36226e"
+    },
+    {
+      "path": "engine/scripts/setup-toolchain.ps1",
+      "sha256": "78e3b9ceac35c92eecd40803a9e48ed9912c0efcb34f404642c53783e747deff",
+      "original_sha256": "5b54a5afd2b5f4e8cba1e3aaa298de54944cb982e3768b1c0d050fbb7a4a3c6b",
+      "lf_sha256": "78e3b9ceac35c92eecd40803a9e48ed9912c0efcb34f404642c53783e747deff"
+    },
+    {
+      "path": "engine/scripts/bootstrap-llvm.sh",
+      "sha256": "f2fa2e015b4e71f8f4f55ac9947156807755b7b6c9158af622cd176153eb076c",
+      "original_sha256": "f2fa2e015b4e71f8f4f55ac9947156807755b7b6c9158af622cd176153eb076c",
+      "lf_sha256": "f2fa2e015b4e71f8f4f55ac9947156807755b7b6c9158af622cd176153eb076c"
+    },
+    {
+      "path": "engine/scripts/check-toolchain.ps1",
+      "sha256": "3ce34ec0f03fc15390604d9904771c1232a81d6430e1659d8a8589f2fbd0180d",
+      "original_sha256": "9a687a4d3c18694222dd2fa8a5231fb686bc831973150d6ecba4db0eefa2e14d",
+      "lf_sha256": "3ce34ec0f03fc15390604d9904771c1232a81d6430e1659d8a8589f2fbd0180d"
+    },
+    {
+      "path": "engine/scripts/build-warp32-llvm.ps1",
+      "sha256": "0129e8a2bc4bbb4a1c86ae239916fcf0776db742c540cfbb52944d99b040bc77",
+      "original_sha256": "0129e8a2bc4bbb4a1c86ae239916fcf0776db742c540cfbb52944d99b040bc77",
+      "lf_sha256": "0129e8a2bc4bbb4a1c86ae239916fcf0776db742c540cfbb52944d99b040bc77"
+    },
+    {
+      "path": "engine/scripts/build-warp32-llvm.sh",
+      "sha256": "7452f31a3815102a04ad1088a913b32869ebb12ea7cc368ac2161ab764dbb759",
+      "original_sha256": "7452f31a3815102a04ad1088a913b32869ebb12ea7cc368ac2161ab764dbb759",
+      "lf_sha256": "7452f31a3815102a04ad1088a913b32869ebb12ea7cc368ac2161ab764dbb759"
+    },
+    {
+      "path": "engine/scripts/build-warp32-cuda.ps1",
+      "sha256": "820360471a40efdb3092c70d0184a5c39d07aa88fe4b4c5d31631c4df7349d6d",
+      "original_sha256": "820360471a40efdb3092c70d0184a5c39d07aa88fe4b4c5d31631c4df7349d6d",
+      "lf_sha256": "820360471a40efdb3092c70d0184a5c39d07aa88fe4b4c5d31631c4df7349d6d"
+    },
+    {
+      "path": "engine/scripts/prepare-clang.py",
+      "sha256": "af2f774f75561dc83e58e0bea73680df02bd89c4b83a53dd3b1902c74744f249",
+      "original_sha256": "af2f774f75561dc83e58e0bea73680df02bd89c4b83a53dd3b1902c74744f249",
+      "lf_sha256": "af2f774f75561dc83e58e0bea73680df02bd89c4b83a53dd3b1902c74744f249"
+    }
+  ]
+}

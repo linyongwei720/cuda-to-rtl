@@ -1,0 +1,10 @@
+{
+  "llvm/include/llvm/IR/Intrinsics.td": {
+    "original_sha256": "8bf1d40dd63edf94b450a5ed60a149e2674743b968f7009bedb3e750f86a57e2",
+    "patched_sha256": "8227fce787c7f5f286821b236975df395ca37bab2a5dd47c6c104a6ad2634f7d"
+  },
+  "llvm/include/llvm/IR/CMakeLists.txt": {
+    "original_sha256": "318a603d070529fd0b60cea531363f8e320be80f86943980ac6e862e91735193",
+    "patched_sha256": "f85aa5bb67df199affb7d12a6a52a910e7089f02815dd5ae46d2da3563b4562b"
+  }
+}

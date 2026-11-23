@@ -1,0 +1,9 @@
+/build/
+/engine/build/
+/downloads/
+__pycache__/
+*.pyc
+*.vcd
+*.vvp
+*.o
+.venv/

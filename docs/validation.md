@@ -1,0 +1,36 @@
+# 本仓库验证记录
+
+验证日期：2026-11-23。证据按入口分别记录，避免混淆保存镜像的执行与 CUDA 重新编译。
+
+## 已执行：新仓库内的完整 CUDA 路线
+
+```powershell
+python scripts/lesson.py cuda --n 37 --toolchain-root <existing-pinned-sdk>
+```
+
+这里的 `<existing-pinned-sdk>` 代表本机已有的 LLVM/Clang 20.1.8 Warp32 专用工具链根目录，不是可直接复制的实际路径。
+
+本次从新仓库的 CUDA 源码开始，真实执行 Clang AST、项目 IR 转换、llc、汇编、CPU main、runtime bridge 和 Icarus RTL。N=37 的普通与溢出两次启动均通过：每次两个 block、合计 70 周期、74 个 lane 字读取、37 个 lane 字写入。另执行 N=65：每次三个 block、105 周期、130 个字读取和 65 个字写入。两种长度均输出 HOST PASS。
+
+两种长度生成的 IR（统一换行后）、汇编和 HEX 与教学快照一致。这说明长度由运行时参数传入，没有为每种 n 特化指令镜像。
+
+生成物位于 build/cuda/n37/。它们含本机绝对路径和较大的波形，因此不提交；仓库内保存可复现命令、固定教学快照和精简验证摘要。
+
+## 轻量 RTL 边界验证
+
+入口：
+
+```powershell
+python scripts/verify.py
+```
+
+脚本已实际通过：静态快照检查，n=1/32/37/65/96 的普通与溢出数据共 10 次 RTL 仿真，以及 1 次必须失败的错误程序。错误程序将加法改成减法，仿真产生 Output/guard mismatch，入口非零退出且总报告为 FAIL。
+
+固定汇编的检查不代表重新执行 CUDA 编译。本机原始证据在 build/verification/report.json 及其各用例目录；可提交的精简摘要见 [validation.json](validation.json)。
+
+## 本次验证的边界
+
+- 使用已有固定 SDK 做新编译，没有从空目录重新构建整套 LLVM/Clang。setup-toolchain.ps1 及构建源码已提供，但该耗时路径不冒充本次已执行结果。
+- Windows Python 3.13、Icarus、WSL Ubuntu 24.04 是本次实测环境。Linux 的轻量入口按 PATH 查找模拟器；本次没有单独验证 Linux 原生环境。
+- 没有板级 FPGA、PCIe/外存实测、资源/Fmax 或完整 CUDA SDK 兼容性声明。
+- 本例的 70 周期只统计内核执行，不包含编译、主机数据准备、仿真器启动和 RAM 上传/读回时间。

@@ -1,0 +1,94 @@
+--- a/llvm/include/llvm/TargetParser/Triple.h
++++ b/llvm/include/llvm/TargetParser/Triple.h
+@@ -105,7 +105,8 @@
+     renderscript32, // 32-bit RenderScript
+     renderscript64, // 64-bit RenderScript
+     ve,             // NEC SX-Aurora Vector Engine
+-    LastArchType = ve
++    warp32,        // Warp32 32-lane SIMD (local experimental target)
++    LastArchType = warp32
+   };
+   enum SubArchType {
+     NoSubArch,
+--- a/llvm/lib/TargetParser/Triple.cpp
++++ b/llvm/lib/TargetParser/Triple.cpp
+@@ -83,6 +83,7 @@
+   case x86:            return "i386";
+   case x86_64:         return "x86_64";
+   case xcore:          return "xcore";
++  case warp32:         return "warp32";
+   case xtensa:         return "xtensa";
+   }
+ 
+@@ -247,6 +248,7 @@
+ 
+   case dxil:        return "dx";
+ 
++  case warp32:      return "warp32";
+   case xtensa:      return "xtensa";
+   }
+ }
+@@ -485,6 +487,7 @@
+     .Case("loongarch32", loongarch32)
+     .Case("loongarch64", loongarch64)
+     .Case("dxil", dxil)
++    .Case("warp32", warp32)
+     .Case("xtensa", xtensa)
+     .Default(UnknownArch);
+ }
+@@ -631,6 +634,7 @@
+           .Cases("dxil", "dxilv1.0", "dxilv1.1", "dxilv1.2", "dxilv1.3",
+                  "dxilv1.4", "dxilv1.5", "dxilv1.6", "dxilv1.7", "dxilv1.8",
+                  Triple::dxil)
++          .Case("warp32", Triple::warp32)
+           .Case("xtensa", Triple::xtensa)
+           .Default(Triple::UnknownArch);
+ 
+@@ -972,6 +976,7 @@
+   case Triple::thumbeb:
+   case Triple::ve:
+   case Triple::xcore:
++  case Triple::warp32:
+   case Triple::xtensa:
+     return Triple::ELF;
+ 
+@@ -1680,6 +1685,7 @@
+   case llvm::Triple::wasm32:
+   case llvm::Triple::x86:
+   case llvm::Triple::xcore:
++  case llvm::Triple::warp32:
+   case llvm::Triple::xtensa:
+     return 32;
+ 
+@@ -1790,6 +1796,7 @@
+   case Triple::wasm32:
+   case Triple::x86:
+   case Triple::xcore:
++  case Triple::warp32:
+   case Triple::xtensa:
+     // Already 32-bit.
+     break;
+@@ -1841,6 +1848,7 @@
+   case Triple::tce:
+   case Triple::tcele:
+   case Triple::xcore:
++  case Triple::warp32:
+   case Triple::xtensa:
+     T.setArch(UnknownArch);
+     break;
+@@ -1940,6 +1948,7 @@
+   case Triple::xcore:
+   case Triple::ve:
+   case Triple::csky:
++  case Triple::warp32:
+   case Triple::xtensa:
+ 
+   // ARM is intentionally unsupported here, changing the architecture would
+@@ -2049,6 +2058,7 @@
+   case Triple::x86:
+   case Triple::x86_64:
+   case Triple::xcore:
++  case Triple::warp32:
+   case Triple::xtensa:
+     return true;
+   default:

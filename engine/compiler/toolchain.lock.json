@@ -1,0 +1,14 @@
+{
+  "llvm_version": "20.1.8",
+  "llvm_tag": "llvmorg-20.1.8",
+  "llvm_commit": "87f0227cb60147a26a1eeb4fb06e3b505e9c7261",
+  "tag_object": "023ec9011c9a92cfa8922030eb266d66a10f78f8",
+  "source_url": "https://codeload.github.com/llvm/llvm-project/tar.gz/refs/tags/llvmorg-20.1.8",
+  "source_sha256": "a6cbad9b2243b17e87795817cfff2107d113543a12486586f8a055a2bb044963",
+  "wsl_distribution": "Ubuntu-24.04",
+  "build_type": "Release",
+  "assertions": true,
+  "bootstrap_targets": "RISCV",
+  "experimental_target": "Warp32",
+  "note": "RISCV is the base smoke-test target. The project overlay adds experimental Warp32 restricted vector codegen, word-address memory/lane0 intrinsics, static scratch and uniform control flow. Archive hash recorded from official tag download, not an independently signed checksum."
+}

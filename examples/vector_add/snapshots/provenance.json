@@ -1,0 +1,41 @@
+{
+  "description": "Exact CUDA example and generated artifacts from a successful real host-runtime/RTL run.",
+  "captured_date": "2026-11-23",
+  "llvm_version": "20.1.8",
+  "device_frontend": "clang-typed-ast",
+  "optimization": "2",
+  "configuration": {
+    "warps": 1,
+    "block_threads": 32,
+    "memory_mode": "legacy",
+    "instruction_words": 64,
+    "data_words": 1024,
+    "scratch_base": 512,
+    "scratch_words": 512
+  },
+  "reference_run": {
+    "n": 37,
+    "cases": [
+      "normal",
+      "overflow"
+    ],
+    "cycles_per_case": 70,
+    "lane_reads_per_case": 74,
+    "lane_writes_per_case": 37
+  },
+  "sha256": {
+    "vector_add.cu": "f90b1509a4a6d99793f643d533d906e209983413e4717be17a3080d64e5d53b6",
+    "snapshots/vector_add.ll": "3402c3678ed9bd2eb394b9ed56043d1d6d79bc3a3e3c4f132a5e6ea41aea0987",
+    "snapshots/vector_add.s": "6c9da9e1f3d79f4ab0e56bb28bf7c1a3543f01b1d1f50a74faa97bef16acced6",
+    "snapshots/vector_add.hex": "40b83428efc1930c017e57e56f3e13ee9bbce3813db070dda35f5171e04d40b7",
+    "snapshots/kernel-abi.json": "f35809086afe4d4950cdf41b5a2eed367acef8c5921bf26dfbebbc2d87e8547d"
+  },
+  "original_sha256": {
+    "vector_add.cu": "f90b1509a4a6d99793f643d533d906e209983413e4717be17a3080d64e5d53b6",
+    "snapshots/vector_add.ll": "8153e7ffde43e78759998e0766923322bebaeb3aec4a58db952fa02de5aeaeb7",
+    "snapshots/vector_add.s": "6c9da9e1f3d79f4ab0e56bb28bf7c1a3543f01b1d1f50a74faa97bef16acced6",
+    "snapshots/vector_add.hex": "40b83428efc1930c017e57e56f3e13ee9bbce3813db070dda35f5171e04d40b7",
+    "snapshots/kernel-abi.json": "f35809086afe4d4950cdf41b5a2eed367acef8c5921bf26dfbebbc2d87e8547d"
+  },
+  "text_normalization": "CRLF to LF only; original_sha256 records captured bytes."
+}

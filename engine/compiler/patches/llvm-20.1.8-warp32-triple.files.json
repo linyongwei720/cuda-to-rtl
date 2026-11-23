@@ -1,0 +1,10 @@
+{
+  "llvm/include/llvm/TargetParser/Triple.h": {
+    "original_sha256": "f9df885dee101bc19f29066899d9ed26c03a5e63c3ec014cd39f4ba4e3a57392",
+    "patched_sha256": "920257a87d883ef0c7ba450b0849c0df37f5926b313152f0fc8069eeafd17990"
+  },
+  "llvm/lib/TargetParser/Triple.cpp": {
+    "original_sha256": "3ed3f4823b781cc26d3333bae0ce2f3e419736eaf1a9b919f505bacbf4ae24ac",
+    "patched_sha256": "01b9d77552779ef8358c54a0fdd98c386b8d30d752ab50d63d79582adb67be51"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "validated_date": "2026-11-23",
+  "status": "PASS",
+  "environment": {
+    "host": "Windows",
+    "python": "3.13",
+    "wsl": "Ubuntu-24.04",
+    "llvm_clang": "20.1.8",
+    "simulator": "Icarus Verilog"
+  },
+  "toolchain_build": "reused existing pinned Warp32 SDK; no clean LLVM build in this validation",
+  "rtl_suite": [
+    {
+      "name": "static-check",
+      "status": "PASS"
+    },
+    {
+      "name": "rtl-n1-normal-overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "rtl-n32-normal-overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "rtl-n37-normal-overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "rtl-n65-normal-overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "rtl-n96-normal-overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong-result-rejected",
+      "status": "PASS"
+    }
+  ],
+  "cuda_runs": [
+    {
+      "n": 37,
+      "status": "PASS",
+      "rtl_validated": true,
+      "instruction_count": 31,
+      "host_stdout": "RTL PASS blocks=2 cycles=70 lane_reads=74 lane_writes=37\nRTL PASS blocks=2 cycles=70 lane_reads=74 lane_writes=37\nHOST PASS N=37 normal/overflow through RTL\n",
+      "launches": [
+        {
+          "status": "PASS",
+          "validation": "runtime-protected-memory",
+          "rtl_report": "runtime/50f8a35563974265af7d60ada2c98440/process-149969-7FPjIW/launch-1/rtl/report.json"
+        },
+        {
+          "status": "PASS",
+          "validation": "runtime-protected-memory",
+          "rtl_report": "runtime/50f8a35563974265af7d60ada2c98440/process-149969-7FPjIW/launch-2/rtl/report.json"
+        }
+      ],
+      "sha256": {
+        "backend/program.s": "6c9da9e1f3d79f4ab0e56bb28bf7c1a3543f01b1d1f50a74faa97bef16acced6",
+        "backend/program.hex": "40b83428efc1930c017e57e56f3e13ee9bbce3813db070dda35f5171e04d40b7"
+      }
+    },
+    {
+      "n": 65,
+      "status": "PASS",
+      "rtl_validated": true,
+      "instruction_count": 31,
+      "host_stdout": "RTL PASS blocks=3 cycles=105 lane_reads=130 lane_writes=65\nRTL PASS blocks=3 cycles=105 lane_reads=130 lane_writes=65\nHOST PASS N=65 normal/overflow through RTL\n",
+      "launches": [
+        {
+          "status": "PASS",
+          "validation": "runtime-protected-memory",
+          "rtl_report": "runtime/497f17459e994fc789f2bfcb8442a467/process-150097-5XIO03/launch-1/rtl/report.json"
+        },
+        {
+          "status": "PASS",
+          "validation": "runtime-protected-memory",
+          "rtl_report": "runtime/497f17459e994fc789f2bfcb8442a467/process-150097-5XIO03/launch-2/rtl/report.json"
+        }
+      ],
+      "sha256": {
+        "backend/program.s": "6c9da9e1f3d79f4ab0e56bb28bf7c1a3543f01b1d1f50a74faa97bef16acced6",
+        "backend/program.hex": "40b83428efc1930c017e57e56f3e13ee9bbce3813db070dda35f5171e04d40b7"
+      }
+    }
+  ],
+  "evidence_policy": "Raw logs, process receipts and waveforms remain under ignored build/. This file is a portable summary, not a substitute for rerunning the commands."
+}

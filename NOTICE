@@ -1,0 +1,12 @@
+cuda-to-rtl
+Copyright (c) 2026 cuda-to-rtl contributors.
+
+This teaching repository contains a bounded snapshot of the author's Warp32
+RTL project. engine/IMPORTS.json records the imported files and original hashes.
+Existing source notices, including SPDX-License-Identifier:
+Apache-2.0 WITH LLVM-exception, are retained.
+
+New teaching material and scripts are provided under Apache-2.0 WITH
+LLVM-exception; see LICENSE. LLVM itself is downloaded separately when the
+optional toolchain setup is run. Its pinned version is 20.1.8. The project is an
+experimental CUDA source subset and is not an NVIDIA CUDA SDK distribution.
