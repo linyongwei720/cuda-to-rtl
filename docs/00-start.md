@@ -25,20 +25,22 @@ rtl 会准备两组输入、重新汇编保存的程序、调用 Icarus 编译 S
 
 ## 找到证据
 
-```text
-build/rtl/n37/
-  lesson-report.json              课程入口的总状态
-  normal/
-    input/manifest.json          本次内存布局与启动参数
-    input/a.hex / b.hex / c.hex   输入与独立计算的期望值
-    runner.log                   runner 的完整标准输出
-    rtl/program.hex              真正装入 ROM 的镜像
-    rtl/initial.hex              初始 RAM 镜像
-    rtl/actual.hex               仿真后读回的完整 RAM
-    rtl/simulation.log           原始 RTL 执行日志
-    rtl/kernel.vcd               波形
-    rtl/report.json              RTL 验证状态
-  overflow/                      第二组同样的证据
+```mermaid
+flowchart LR
+    ROOT["build/rtl/n37/"] --> SUMMARY["lesson-report.json<br/>课程总状态"]
+    ROOT --> NORMAL["normal/<br/>普通输入"]
+    ROOT --> OVERFLOW["overflow/<br/>溢出输入，同样的证据结构"]
+    NORMAL --> INPUT["input/"]
+    INPUT --> MANIFEST["manifest.json<br/>内存布局与启动参数"]
+    INPUT --> DATA["a.hex / b.hex / c.hex<br/>输入与独立计算的期望值"]
+    NORMAL --> LOG["runner.log<br/>完整标准输出"]
+    NORMAL --> RTL["rtl/"]
+    RTL --> PROGRAM["program.hex<br/>实际 ROM 镜像"]
+    RTL --> INITIAL["initial.hex<br/>初始 RAM"]
+    RTL --> ACTUAL["actual.hex<br/>完整 RAM 读回"]
+    RTL --> SIM["simulation.log<br/>原始执行日志"]
+    RTL --> WAVE["kernel.vcd<br/>波形"]
+    RTL --> REPORT["report.json<br/>RTL 验证状态"]
 ```
 
 输出区按 32 字对齐。N=37 时分配 64 个输出位置，前 37 个是有效结果，后 27 个必须保留哨兵值。因此底层 report 的 outputs 可能为 64，课程摘要的 valid_outputs 才是逻辑元素数 37。scratch 区域可由内核使用，runner 不把它作为不变 guard；本例没有 spill。

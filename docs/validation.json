@@ -122,5 +122,17 @@
     ],
     "missing_sdk_rejected": "PASS",
     "scope": "MIR inspection only; unchanged engine/RTL; no additional RTL execution counted"
+  },
+  "mermaid_diagrams": {
+    "status": "PASS",
+    "diagram_count": 16,
+    "converted_text_diagrams": 14,
+    "markdown_files_changed": 8,
+    "rendered_locally": true,
+    "renderer_versions": {
+      "@mermaid-js/mermaid-cli": "12.2.0",
+      "mermaid": "12.3.0"
+    },
+    "scope": "All 16 Mermaid blocks rendered to PNG in ignored build/; sampled visual inspection; source/data/log snippets retained as text."
   }
 }

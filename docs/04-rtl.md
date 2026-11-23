@@ -40,10 +40,13 @@ ADD V3, V5, V4
 
 打开 [tb_compiled_kernel.sv](../engine/tb/tb_compiled_kernel.sv)。它连接：
 
-```text
-sync_instruction_rom → tiny_gpu ↔ banked_bram
-                                     ↕
-                          testbench host 上传/读回端口
+```mermaid
+flowchart LR
+    ROM["sync_instruction_rom"] -->|指令| GPU["tiny_gpu"]
+    GPU -->|取指请求| ROM
+    GPU <--> RAM["banked_bram"]
+    HOST["testbench<br/>host 上传与读回端口"] <--> RAM
+    HOST -->|启动与参数| GPU
 ```
 
 testbench 使用 `$readmemh` 将本次 program.hex 装入 instruction_memory.words；将输入和 guard 经 host 端口写入 RAM；设置 launch_args、block 编号和 grid 大小；复位并触发 start；等待 done/fault；最后经 host 端口下载 RAM。

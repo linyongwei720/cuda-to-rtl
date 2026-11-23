@@ -154,9 +154,10 @@ RAM 数组没有复位清零，方便保持块 RAM 推断方式。输入、哨�
 
 一个字是 32 位，即 4 字节。GPU RAM 端口使用字地址；CUDA 参数指针、LLVM GEP 和 LOADG/STOREG 的基址使用字节地址。
 
-```text
-字节地址 128 → RAM 字地址 32
-字地址 32   → 字节地址 128
+```mermaid
+flowchart LR
+    BYTE["字节地址 128"] -->|除以 4| WORD["RAM 字地址 32"]
+    WORD -->|乘以 4| BYTE
 ```
 
 LOADG 用基址寄存器 lane0 中的统一字节地址 P，为 lane L 访问字地址 `P/4+L`，也就是字节地址 `P+4*L`。P 必须四字节对齐。旧的 LOAD/STORE 则直接在指令里提供字地址，两者不能混用。

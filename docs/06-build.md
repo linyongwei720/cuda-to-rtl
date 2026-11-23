@@ -34,11 +34,13 @@ sudo apt install build-essential cmake ninja-build git python3
 
 默认将 Linux 源码和构建放在当前 WSL 用户的：
 
-```text
-~/cuda-to-rtl-toolchain/llvm-20.1.8/
-  source/
-  build/bin/llc
-  build/bin/clang++
+```mermaid
+flowchart LR
+    ROOT["~/cuda-to-rtl-toolchain/llvm-20.1.8/"] --> SOURCE["source/<br/>固定 LLVM 源码与 Warp32 覆盖层"]
+    ROOT --> BUILD["build/"]
+    BUILD --> BIN["bin/"]
+    BIN --> LLC["llc<br/>包含 Warp32 目标"]
+    BIN --> CLANG["clang++<br/>CUDA 前端与主机编译"]
 ```
 
 下载缓存位于仓库 downloads/，不会提交。未知来源的已有源码树会被拒绝覆盖。不要把它指向日常开发中有手工修改的 LLVM 树。
@@ -68,18 +70,19 @@ python scripts/lesson.py cuda --n 37 `
 
 ## 按生成顺序查看文件
 
-```text
-build/cuda/n37/
-  source.cu                 本次实际编译的源码快照
-  device.ast.json           Clang 解析得到的带类型语法树
-  kernel.ll                 项目转换器生成的向量 IR
-  backend/program.s         LLVM 生成的汇编
-  backend/program.hex       汇编器编码后的 ROM 镜像
-  backend/kernel-abi.json   后端导出的启动签名
-  module.json               runtime 注册的模块元数据
-  host.cu / host.o           主机程序和生成的注册代码
-  runtime/.../launch-*/      本次两轮真实启动的输入、RAM、波形和报告
-  report.json               本次总状态和各阶段命令
+```mermaid
+flowchart LR
+    ROOT["build/cuda/n37/"] --> SOURCE["source.cu<br/>本次源码快照"]
+    ROOT --> AST["device.ast.json<br/>Clang 带类型语法树"]
+    ROOT --> IR["kernel.ll<br/>生成的向量 IR"]
+    ROOT --> BACKEND["backend/"]
+    BACKEND --> ASM["program.s<br/>LLVM 汇编"]
+    BACKEND --> HEX["program.hex<br/>ROM 镜像"]
+    BACKEND --> ABI["kernel-abi.json<br/>启动签名"]
+    ROOT --> MODULE["module.json<br/>runtime 模块元数据"]
+    ROOT --> HOST["host.cu / host.o<br/>主机程序与注册代码"]
+    ROOT --> RUNTIME["runtime/.../launch-*/<br/>两轮启动的输入、RAM、波形与报告"]
+    ROOT --> REPORT["report.json<br/>总状态与阶段命令"]
 ```
 
 编译器可以重排独立读取、复用寄存器。课程快照固定记录当前 O2 生成物；自己的构建需要先确认配置一致，再比较汇编，不应仅凭寄存器分配不同判为错误。

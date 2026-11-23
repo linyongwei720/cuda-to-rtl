@@ -28,11 +28,13 @@
 
 ABI2 最多提供 8 个 32 位参数槽。该内核使用前四个：
 
-```text
-slot 0: A，输入 a 的字节地址
-slot 1: B，输入 b 的字节地址
-slot 2: C，输出 c 的字节地址
-slot 3: n，逻辑元素数
+```mermaid
+flowchart LR
+    ARGS["launch_args<br/>256 位启动参数"] --> S0["slot 0：A<br/>输入 a 的字节地址"]
+    ARGS --> S1["slot 1：B<br/>输入 b 的字节地址"]
+    ARGS --> S2["slot 2：C<br/>输出 c 的字节地址"]
+    ARGS --> S3["slot 3：n<br/>逻辑元素数"]
+    ARGS --> REST["slot 4～7<br/>本例未使用"]
 ```
 
 这些值被放入 256 位 launch_args，同时提供 launch_block_idx、launch_grid_dim。核心接收 start 时锁存它们，本 block 执行期间保持不变。SREG selector 0～3读取参数；selector 8读取当前 block 编号。

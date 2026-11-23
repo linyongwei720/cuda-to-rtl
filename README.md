@@ -12,12 +12,13 @@
 
 推荐顺序：**RTL 架构 → 指令集 ISA → 跑通例子 → CUDA → LLVM IR → 汇编逐行对照 → 执行与 LLVM 后端。**
 
-```text
-指令 ROM → 共享取指/译码/控制 → 32 条 lane 的寄存器和计算逻辑
-                                      ↕
-                              32 bank 同步数据 RAM
-                                      ↕
-                            testbench 上传、启动、读回
+```mermaid
+flowchart LR
+    ROM["指令 ROM"] --> CONTROL["共享取指、译码与控制"]
+    CONTROL --> LANES["32 条 lane<br/>独立寄存器与计算逻辑"]
+    LANES <--> RAM["32 bank 同步数据 RAM"]
+    HOST["testbench<br/>上传、启动、读回"] <--> RAM
+    HOST -->|启动参数| CONTROL
 ```
 
 课程运行的核心有一个共享 PC、每 lane 8 个 32 位寄存器、64 字指令 ROM 和 1024 字数据 RAM。`ADD V3,V1,V2` 表示有效 lane 各自相加；`active_mask` 决定哪些 lane 能更新结果或访问数组。CUDA 并不生成这套电路，而是通过编译器产生它能执行的指令。
@@ -91,32 +92,30 @@ vector_add<<<(n + 31) / 32, 32>>>(da, db, dc, n);
 
 ## 完整链路
 
-```text
-                         同一个 vector_add.cu
-                          /                \
-                  GPU 内核                 CPU main()
-                     |                         |
-             Clang 带类型 AST            Clang 主机编译
-                     |                         |
-            cuda_frontend.py             CPU 可执行程序
-                     |                         |
-              Warp32 LLVM IR            项目 CUDA runtime
-                     |                 分配地址、准备输入、打包启动
-           llc：Warp32 目标后端                 |
-                     |                         |
-               program.s                       |
-                     |                         |
-            warp32_asm.py                       |
-                     |                         |
-              program.hex ---------------------+
-                                               |
-                               runtime bridge / RTL runner
-                                               |
-                              测试环境：装 ROM、上传 RAM、start
-                                               |
-                                GPU RTL：取指 → 译码 → 执行
-                                               |
-                                 读回 RAM → cudaMemcpy → CPU 检查
+```mermaid
+flowchart TB
+    SOURCE["vector_add.cu"]
+    subgraph DEVICE["GPU 程序编译"]
+        KERNEL["GPU 内核"] --> AST["Clang 带类型 AST"]
+        AST --> FRONTEND["cuda_frontend.py"]
+        FRONTEND --> IR["Warp32 LLVM IR"]
+        IR --> LLC["llc：Warp32 后端"]
+        LLC --> ASM["program.s"]
+        ASM --> ASSEMBLER["warp32_asm.py"]
+        ASSEMBLER --> HEX["program.hex"]
+    end
+    subgraph HOST["CPU 主机程序"]
+        MAIN["CPU main()"] --> CLANG["Clang 主机编译"]
+        CLANG --> EXE["CPU 可执行程序"]
+        EXE --> RUNTIME["项目 CUDA runtime<br/>分配地址、准备输入、打包启动"]
+    end
+    SOURCE --> KERNEL
+    SOURCE --> MAIN
+    HEX --> BRIDGE["runtime bridge / RTL runner"]
+    RUNTIME --> BRIDGE
+    BRIDGE --> TB["测试环境<br/>装 ROM、上传 RAM、start"]
+    TB --> GPU["GPU RTL<br/>取指、译码、执行"]
+    GPU --> RESULT["读回 RAM、cudaMemcpy、CPU 检查"]
 ```
 
 默认 CUDA 路线由 **Clang 解析 AST，项目转换器产生 Warp32 IR**，再交给 LLVM 后端。本课程没有把 CUDA 内核转换成新电路；电路由 `engine/rtl/` 中的 SystemVerilog 预先实现，编译器为这套电路生成指令。
@@ -141,37 +140,39 @@ vector_add<<<(n + 31) / 32, 32>>>(da, db, dc, n);
 
 遇到术语时查 [术语表](docs/glossary.md)。本仓库已执行的验证范围和限制见 [验证记录](docs/validation.md)。
 
+图示统一使用 Markdown 中的 Mermaid，包括架构、流程、状态机、目录层次和字段布局。后续新增图也遵循此约定；源码、命令、公式和原始输出保持可复制的代码或文本格式。
+
 ## 项目目录
 
-```text
-cuda-to-rtl/
-├── README.md                       # 课程入口与最短运行路线
-├── LICENSE / NOTICE                # 许可证与来源说明
-├── examples/vector_add/
-│   ├── vector_add.cu               # 内核 + 可执行的 CPU 主机程序
-│   ├── annotated.s                 # 31 条真实指令的中文注释版
-│   ├── backend/                    # 三个真实 LLVM MIR 阶段的摘录与来源
-│   └── snapshots/
-│       ├── vector_add.ll           # 实际生成的 LLVM IR
-│       ├── vector_add.s            # 实际生成的汇编
-│       ├── vector_add.hex          # 64 字 ROM 镜像，尾部补 HALT
-│       ├── kernel-abi.json         # 参数类型与启动约定
-│       └── provenance.json         # 来源配置与 SHA256
-├── docs/                           # 分步教程、对照表、练习和验证记录
-├── scripts/
-│   ├── lesson.py                   # check / rtl / cuda 三个入口
-│   ├── setup-toolchain.ps1         # 从固定版本构建专用 LLVM/Clang
-│   ├── inspect-backend.py          # 导出指令选择/分配/伪指令展开的 MIR
-│   └── verify.py                   # 边界长度与故意错误的端到端检查
-├── engine/                         # 从 Warp32 原项目提取的执行基础
-│   ├── compiler/                   # LLVM 后端、intrinsic、固定版本补丁
-│   ├── tools/                      # CUDA 转换、汇编、runner 与依赖工具
-│   ├── runtime/                    # 项目 CUDA API 和主机 runtime
-│   ├── rtl/                        # GPU、指令 ROM、分银行 RAM
-│   ├── tb/                         # 输入上传、启动、结果检查的测试环境
-│   ├── scripts/                    # 原工具链准备脚本
-│   └── IMPORTS.json                # 导入来源清单与哈希
-└── build/                          # 本机生成，Git 忽略
+```mermaid
+flowchart LR
+    ROOT["cuda-to-rtl/"] --> README["README.md<br/>课程入口"]
+    ROOT --> LICENSE["LICENSE / NOTICE<br/>许可证与来源"]
+    ROOT --> EXAMPLE["examples/vector_add/"]
+    ROOT --> DOCS["docs/<br/>教程、练习、验证记录"]
+    ROOT --> SCRIPTS["scripts/"]
+    ROOT --> ENGINE["engine/"]
+    ROOT --> BUILD["build/<br/>本机生成，Git 忽略"]
+    EXAMPLE --> CU["vector_add.cu<br/>内核与主机程序"]
+    EXAMPLE --> ANNOTATED["annotated.s<br/>31 条指令的注释版"]
+    EXAMPLE --> MIR["backend/<br/>三个 MIR 阶段及来源"]
+    EXAMPLE --> SNAP["snapshots/"]
+    SNAP --> IR["vector_add.ll<br/>生成的 LLVM IR"]
+    SNAP --> ASM["vector_add.s<br/>生成的汇编"]
+    SNAP --> HEX["vector_add.hex<br/>64 字 ROM 镜像"]
+    SNAP --> ABI["kernel-abi.json<br/>启动约定"]
+    SNAP --> ORIGIN["provenance.json<br/>来源与 SHA256"]
+    SCRIPTS --> LESSON["lesson.py<br/>check / rtl / cuda"]
+    SCRIPTS --> SETUP["setup-toolchain.ps1<br/>准备 LLVM/Clang"]
+    SCRIPTS --> INSPECT["inspect-backend.py<br/>导出 MIR"]
+    SCRIPTS --> VERIFY["verify.py<br/>边界与错误检查"]
+    ENGINE --> COMPILER["compiler/<br/>LLVM 后端、intrinsic、补丁"]
+    ENGINE --> TOOLS["tools/<br/>转换、汇编、执行工具"]
+    ENGINE --> RUNTIME["runtime/<br/>CUDA API 与主机运行库"]
+    ENGINE --> RTL["rtl/<br/>GPU、ROM、RAM"]
+    ENGINE --> TB["tb/<br/>测试环境"]
+    ENGINE --> ESCRIPTS["scripts/<br/>工具链脚本"]
+    ENGINE --> IMPORTS["IMPORTS.json<br/>来源清单与哈希"]
 ```
 
 初学时按 `examples → docs → engine` 阅读。`engine` 保留原编译器的依赖结构；其中部分工具含其他功能的分支，本教学快照只承诺上述单 warp vector add 路线，未打包多 warp、FP32 或 Triton 所需的完整运行资源。

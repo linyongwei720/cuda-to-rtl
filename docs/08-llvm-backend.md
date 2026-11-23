@@ -10,21 +10,24 @@
 
 **编译时：让 llc 为这个目标执行代码生成。** `-mtriple=warp32-unknown-none` 选择 Warp32，LLVM 调用目标提供的检查、lowering、指令选择、寄存器及输出接口。
 
-```text
-构建时：
-  固定 LLVM 源码 + Triple 补丁 + intrinsic 定义 + Warp32 后端
-      → CMake / TableGen / C++ 编译 → 含 Warp32 的 llc
-
-使用时：
-  kernel.ll
-      → 检查内核与 ABI
-      → SelectionDAG：表示计算和内存依赖
-      → lowering / 合法化 / DAG 合并
-      → 指令选择：产生目标 MachineInstr
-      → 寄存器分配：虚拟寄存器变成 V1～V7
-      → 伪指令展开与后续机器指令处理
-      → AsmPrinter / MCInst / InstPrinter
-      → program.s
+```mermaid
+flowchart TB
+    subgraph BUILD["构建时：把 Warp32 接入 LLVM"]
+        SOURCE["固定 LLVM 源码、Triple 补丁<br/>intrinsic 定义、Warp32 后端"]
+        SOURCE --> COMPILE["CMake、TableGen、C++ 编译"]
+        COMPILE --> LLC["包含 Warp32 的 llc"]
+    end
+    subgraph USE["编译时：为目标机器生成程序"]
+        IR["kernel.ll"] --> CHECK["内核与 ABI 检查"]
+        CHECK --> DAG["SelectionDAG<br/>计算和内存依赖"]
+        DAG --> LOWER["lowering、合法化、DAG 合并"]
+        LOWER --> SELECT["指令选择<br/>目标 MachineInstr"]
+        SELECT --> ALLOC["寄存器分配<br/>虚拟寄存器变为 V1～V7"]
+        ALLOC --> PSEUDO["伪指令展开<br/>后续机器指令处理"]
+        PSEUDO --> PRINT["AsmPrinter、MCInst、InstPrinter"]
+        PRINT --> ASM["program.s"]
+    end
+    LLC -.->|提供代码生成实现| CHECK
 ```
 
 这个顺序是理解用的主线。LLVM 内部有多次合并、调度和清理，并非每个框只执行一次操作。本项目使用 SelectionDAG 和对应的代码生成流水线，不能据此认为 GlobalISel 等其他路径也已实现。
@@ -292,10 +295,11 @@ chain 表示编译器中的副作用顺序依赖，不能当作硬件的时钟�
 
 Warp32AsmPrinter 遍历 MachineFunction 中的机器指令，将真实指令和操作数转换为 MCInst，交给 MCStreamer。MCTargetDesc 注册 Warp32InstPrinter，后者使用 TableGen 生成的汇编打印规则。
 
-```text
-MachineInstr:  $v3 = ADD $v5, $v4
-      → MCInst: opcode ADD，操作数为三个物理寄存器
-      → 文本:   ADD V3, V5, V4
+```mermaid
+flowchart LR
+    MI["MachineInstr<br/>$v3 = ADD $v5, $v4"]
+    MI --> MC["MCInst<br/>ADD 操作码与三个物理寄存器"]
+    MC --> TEXT["汇编文本<br/>ADD V3, V5, V4"]
 ```
 
 这时虚拟寄存器必须已经消失；如果仍有虚拟寄存器到达打印器，代码会报错。IMPLICIT_DEF、KILL 等编译器标记不输出为硬件指令。
@@ -304,8 +308,12 @@ MachineInstr:  $v3 = ADD $v5, $v4
 
 因此，本链路的最后一段仍然是：
 
-```text
-LLVM → program.s → 项目 warp32_asm.py → program.hex → RTL 指令 ROM
+```mermaid
+flowchart LR
+    LLVM["LLVM"] --> ASM["program.s"]
+    ASM --> ASSEMBLER["项目 warp32_asm.py"]
+    ASSEMBLER --> HEX["program.hex"]
+    HEX --> ROM["RTL 指令 ROM"]
 ```
 
 LLVM 的 `.td` 里描述了指令和文本格式，本项目的最终位编码由独立 Python 汇编器实现，硬件字段和行为由 RTL 实现。
@@ -356,16 +364,17 @@ python scripts/inspect-backend.py --toolchain-root /home/your-user/your-sdk/llvm
 
 ## 18. 用一行加法串起所有接口
 
-```text
-CUDA：c[i] = a[i] + b[i]
-  → 项目 CUDA 前端生成 LLVM 的 add <32 x i32>
-  → TargetLowering 将该类型的 ADD 标为 Legal
-  → TableGen 的 ADD Pattern 选择 Warp32::ADD
-  → MachineInstr 先引用虚拟 VR 寄存器
-  → LLVM 分配为 V3、V5、V4
-  → AsmPrinter/InstPrinter 输出 ADD V3,V5,V4
-  → Python 汇编器编码为 0x27600000
-  → RTL 译码并执行 regs[l][3] <= regs[l][5] + regs[l][4]
+```mermaid
+flowchart TB
+    CUDA["CUDA<br/>c[i] = a[i] + b[i]"]
+    CUDA --> IR["项目 CUDA 前端<br/>生成 add 向量 IR"]
+    IR --> LOWER["TargetLowering<br/>将 v32i32 ADD 标为 Legal"]
+    LOWER --> SELECT["TableGen ADD Pattern<br/>选择 Warp32::ADD"]
+    SELECT --> VIRTUAL["MachineInstr<br/>引用虚拟 VR 寄存器"]
+    VIRTUAL --> PHYSICAL["LLVM 寄存器分配<br/>V3、V5、V4"]
+    PHYSICAL --> ASM["AsmPrinter / InstPrinter<br/>ADD V3, V5, V4"]
+    ASM --> HEX["Python 汇编器<br/>0x27600000"]
+    HEX --> RTL["RTL 译码与执行<br/>各有效 lane 的 V3 = V5 + V4"]
 ```
 
 要新增一条硬件能力，需要分别考虑 IR 表达、入口检查、目标 lowering、指令选择/约束、打印与编码，以及 RTL 和端到端验证。TableGen 增加一个名字，并不会自动为 RTL 创建电路。
