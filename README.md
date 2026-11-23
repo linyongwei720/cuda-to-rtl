@@ -4,6 +4,8 @@
 
 仓库：[Gitee · linyongwei/cuda-to-rtl](https://gitee.com/linyongwei/cuda-to-rtl)
 
+知乎系列正在整理为《从 CUDA 到 RTL：用一个 Vector Add 看懂 GPU》。[系列规划与文章草稿](articles/zhihu/README.md) 已包含导读和第一篇硬件架构正文，适合按文章形式连续阅读。
+
 本项目面向刚接触 GPU、编译器或数字电路的读者。你可以先运行一个例子，再逐步理解每个文件；不要求先读完 LLVM 源码。最终目标是能回答：**一行 CUDA 代码怎样变成一组硬件指令，输入又怎样进入电路并得到结果？**
 
 教学硬件是 Warp32：每组 32 条 lane 共用一条指令，每条 lane 保存自己的数据。课程固定使用单 warp、每 block 32 线程、INT32 和片上 BRAM。现有证据是 Icarus Verilog 中的真实 RTL 仿真；FPGA 器件、板级运行、频率和带宽尚未验证。

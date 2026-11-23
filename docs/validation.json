@@ -125,7 +125,7 @@
   },
   "mermaid_diagrams": {
     "status": "PASS",
-    "diagram_count": 16,
+    "diagram_count": 19,
     "converted_text_diagrams": 14,
     "markdown_files_changed": 8,
     "rendered_locally": true,
@@ -133,6 +133,18 @@
       "@mermaid-js/mermaid-cli": "12.2.0",
       "mermaid": "12.3.0"
     },
-    "scope": "All 16 Mermaid blocks rendered to PNG in ignored build/; sampled visual inspection; source/data/log snippets retained as text."
+    "scope": "Original 16 diagrams unchanged; 3 additional article diagrams rendered locally; formulas, code and logs retained as text."
+  },
+  "zhihu_drafts": {
+    "status": "DRAFT",
+    "series_planned_articles": 12,
+    "complete_drafts": [
+      "articles/zhihu/00-introduction.md",
+      "articles/zhihu/01-hardware.md"
+    ],
+    "article_diagrams_rendered": 3,
+    "links_checked": true,
+    "published_to_zhihu": false,
+    "scope": "Editorial content only; existing runtime measurements reused; no additional hardware execution counted."
   }
 }
